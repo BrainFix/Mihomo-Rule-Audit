@@ -154,11 +154,12 @@ def run(core, output):
                      "rules":[QUIC, BLOCK, "MATCH,DIRECT"]}
     verify_config(core, output, actual_config, "publication-test.json")
     runtime_test(core, output / "runtime-test", values)
-    snippet = ["# Merge this entry into existing rule-providers.",
+    snippet = ["# Merge these providers into the existing rule-providers section.",
                "rule-providers:",
+               "  adlist@domain: {type: http, behavior: domain, format: mrs, interval: 86400, url: https://github.com/zxc-rv/ad-filter/releases/latest/download/adlist.mrs}",
                f"  allowlist@domain: {{type: http, behavior: domain, format: mrs, interval: 21600, url: {BASE}/allowlist.mrs}}",
-               "", "# Replace the old Adlist REJECT line and remove old exception rules. Keep all other rules.",
-               "rules:", "  - RULE-SET,quic@inline,REJECT", "  - " + BLOCK]
+               "", "# Place the following rule before ordinary routing rules.",
+               "rules:", "  - " + BLOCK]
     (stage / "integration.yaml").write_text("\n".join(snippet)+"\n", encoding="utf-8")
     (stage / "SHA256SUMS").write_text(f"{hashlib.sha256(target.read_bytes()).hexdigest()}  {target.name}\n", encoding="utf-8")
     print(f"Publication validated: one universal allowlist, {len(values)} approved exceptions.")

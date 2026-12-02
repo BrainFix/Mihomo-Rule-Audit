@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only trial: download, decode, compare, produce approved exceptions."""
+"""Download, decode and compare rule sets; generate approved domain exceptions."""
 import argparse
 import collections
 import concurrent.futures

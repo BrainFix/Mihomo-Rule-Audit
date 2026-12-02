@@ -1,8 +1,8 @@
-# Merge this entry into existing rule-providers.
+# Merge these providers into the existing rule-providers section.
 rule-providers:
+  adlist@domain: {type: http, behavior: domain, format: mrs, interval: 86400, url: https://github.com/zxc-rv/ad-filter/releases/latest/download/adlist.mrs}
   allowlist@domain: {type: http, behavior: domain, format: mrs, interval: 21600, url: https://raw.githubusercontent.com/BrainFix/Mihomo-Rule-Audit/main/published/allowlist.mrs}
 
-# Replace the old Adlist REJECT line and remove old exception rules. Keep all other rules.
+# Place the following rule before ordinary routing rules.
 rules:
-  - RULE-SET,quic@inline,REJECT
   - AND,((RULE-SET,adlist@domain),(NOT,((RULE-SET,allowlist@domain)))),REJECT

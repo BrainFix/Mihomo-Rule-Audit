@@ -390,24 +390,20 @@
     {
       "type": "DOMAIN",
       "value": "notifications.googleapis.com",
-      "group": "Google",
-      "reason": "Подтверждённая ошибка TLS из-за REJECT"
+      "reason": "API уведомлений Google; предотвращение ложной блокировки TLS-соединения."
     },
     {
       "type": "DOMAIN-SUFFIX",
       "value": "sider.ai",
-      "group": "AI",
-      "reason": "Согласованное исключение для AI-сервиса"
+      "reason": "Доменная зона сервиса Sider AI."
     },
     {
       "type": "DOMAIN",
       "value": "tv-static.scdn.co",
-      "group": "Spotify",
-      "reason": "Согласованное исключение для Spotify TV"
+      "reason": "Статические ресурсы интерфейса Spotify TV."
     }
   ],
   "notes": [
-    "QUIC блокируется до исключений.",
-    "Локальные правила user@classical, специальные исключения Twitch, сложные правила Discord и PASS не входят в упрощённую модель пересечений."
+    "Анализ приоритетов основан на порядке priority. Сложные условия, локальные правила и фактический выбор маршрута селекторами не моделируются."
   ]
 }

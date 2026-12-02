@@ -1,0 +1,10 @@
+{
+  "description": "Approved decisions are recorded in config.json allowlist. Rejected decisions are stored here; Git history preserves changes. Never add an unverified rejection.",
+  "rejected": [],
+  "example": {
+    "type": "DOMAIN",
+    "value": "example.invalid",
+    "reason": "Reason for preserving blocking",
+    "date": "YYYY-MM-DD"
+  }
+}

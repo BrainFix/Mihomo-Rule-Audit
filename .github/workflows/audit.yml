@@ -10,6 +10,10 @@ on:
       - config.json
       - compare.py
       - prepare_publish.py
+      - review.py
+      - notify.py
+      - test_safety.py
+      - decisions.json
       - .github/workflows/audit.yml
 permissions:
   contents: read
@@ -34,6 +38,8 @@ jobs:
           gzip -dc mihomo.gz > mihomo
           chmod +x mihomo
           ./mihomo -v
+      - name: Failure and notification regression tests
+        run: python3 test_safety.py --mihomo ./mihomo
       - name: Audit upstream lists
         run: python3 audit.py --mihomo ./mihomo --output audit-output
       - name: Retrieve previous successful snapshot
@@ -42,21 +48,28 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [ -s state/manifest.json ]; then
+            cp -a state baseline
+            exit 0
+          fi
           prev=$(gh run list --workflow audit.yml --branch main --status success --limit 5 --json databaseId --jq '.[0].databaseId // empty')
           if [ -n "$prev" ]; then
             gh run download "$prev" --name "mihomo-audit-$prev" --dir baseline
           else
+            if [ -f published/allowlist.mrs ]; then echo "Missing previous snapshot; refusing publication."; exit 1; fi
             echo "No previous successful run."
           fi
       - name: Compare with previous audit
         run: python3 compare.py --current audit-output --previous baseline
+      - name: Classify new and existing conflicts
+        run: python3 review.py --current audit-output --previous baseline
       - name: Validate MRS providers for publication
         run: python3 prepare_publish.py --mihomo ./mihomo --output audit-output
       - name: Summary
         if: always()
         shell: bash
         run: |
-          for f in audit-output/changes.md audit-output/report.md; do
+          for f in audit-output/changes.md audit-output/review.md audit-output/report.md; do
             if [ -f "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; echo >> "$GITHUB_STEP_SUMMARY"; fi
           done
       - name: Save audit results
@@ -67,8 +80,27 @@ jobs:
           path: audit-output/
           if-no-files-found: warn
           retention-days: 14
-  publish:
+  notify:
     needs: audit
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: mihomo-audit-${{ github.run_id }}
+          path: validated
+      - name: Notify only new significant conflicts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 notify.py --report validated/review.json
+  publish:
+    needs: [audit, notify]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -98,9 +130,11 @@ jobs:
           # Remove legacy group-specific feeds only after the universal feed passed all tests.
           git rm --ignore-unmatch -- 'published/allow-*.mrs' 'published/allow-*.list'
           cp validated/publish/allowlist.mrs validated/publish/allowlist.list validated/publish/integration.yaml validated/publish/SHA256SUMS published/
-          git add -A published/
+          mkdir -p state
+          cp validated/manifest.json validated/domain-overlaps.tsv validated/ip-overlaps.tsv state/
+          git add -A published/ state/
           if git diff --cached --quiet; then
-            echo "Approved exception files have not changed."
+            echo "Approved exceptions and audit snapshot have not changed."
             exit 0
           fi
           git config user.name "github-actions[bot]"

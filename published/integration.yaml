@@ -1,0 +1,11 @@
+# Merge these entries into the existing rule-providers section.
+rule-providers:
+  allow-Google: {type: http, behavior: domain, format: mrs, interval: 21600, url: https://raw.githubusercontent.com/BrainFix/Mihomo-Rule-Audit/main/published/allow-Google.mrs}
+  allow-AI: {type: http, behavior: domain, format: mrs, interval: 21600, url: https://raw.githubusercontent.com/BrainFix/Mihomo-Rule-Audit/main/published/allow-AI.mrs}
+  allow-Spotify: {type: http, behavior: domain, format: mrs, interval: 21600, url: https://raw.githubusercontent.com/BrainFix/Mihomo-Rule-Audit/main/published/allow-Spotify.mrs}
+
+# Insert immediately after QUIC, before Adlist.
+rules:
+  - RULE-SET,allow-Google,Google
+  - RULE-SET,allow-AI,AI
+  - RULE-SET,allow-Spotify,Spotify

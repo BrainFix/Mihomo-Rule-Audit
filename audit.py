@@ -102,14 +102,15 @@ def approved_status(a, ar, b, br, allowlist, routes):
     if a != "adlist@domain":
         return "same-group" if routes[a] == routes[b] else "routing-overlap"
     overlap = intersection(parse_domain(ar), parse_domain(br))
+    partial = False
     for item in allowlist:
         allowed = (item["value"].lower(), item["type"] == "DOMAIN-SUFFIX")
         common = intersection(overlap, allowed)
         if common == overlap:
             return "approved-exception"
         if common:
-            return "partially-excepted"
-    return "review-adlist"
+            partial = True
+    return "partially-excepted" if partial else "review-adlist"
 
 def selftest():
     assert intersection(("example.com", True), ("api.example.com", False)) == ("api.example.com", False)

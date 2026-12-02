@@ -1,0 +1,413 @@
+{
+  "mihomo_version": "1.19.34",
+  "sources": {
+    "akamai@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/akamai.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "amazon@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/amazon.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "cloudflare@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cloudflare.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "digitalocean@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/digitalocean.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "fastly@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/fastly.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "github@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "google@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "hetzner@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hetzner.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "meta@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/meta.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "oracle@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/oracle.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "reddit@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/reddit.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "roblox@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/roblox.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "spotify@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "steam@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "speedtest@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/speedtest.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "telegram@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "twitch@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitch.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "twitter@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "tiktok@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "youtube@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "category-ai@domain": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "akamai@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/akamai@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "amazon@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/amazon@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "cdn77@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/cdn77@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "cloudflare@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/cloudflare@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "digitalocean@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/digitalocean@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "fastly@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/fastly@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "gcore@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/gcore@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "google@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/google@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "hetzner@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/hetzner@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "meta@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/meta@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "oracle@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/oracle@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "ovh@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/ovh@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "scaleway@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/scaleway@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "telegram@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/telegram@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "vodafone@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/vodafone@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "vultr@ipcidr": {
+      "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/vultr@ipcidr.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "AS22697@ipcidr": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/asn/AS22697.mrs",
+      "behavior": "ipcidr",
+      "format": "mrs"
+    },
+    "adlist@domain": {
+      "url": "https://github.com/zxc-rv/ad-filter/releases/latest/download/adlist.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "brainfix@domain": {
+      "url": "https://raw.githubusercontent.com/BrainFix/BrainFix-List/main/BrainFix.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "refilter@domain": {
+      "url": "https://github.com/legiz-ru/mihomo-rule-sets/raw/main/re-filter/domain-rule.mrs",
+      "behavior": "domain",
+      "format": "mrs"
+    },
+    "discord@classical": {
+      "url": "https://github.com/zxc-rv/assets/raw/main/rules/discord.list",
+      "behavior": "classical",
+      "format": "text"
+    }
+  },
+  "priority": [
+    [
+      "adlist@domain",
+      "REJECT"
+    ],
+    [
+      "brainfix@domain",
+      "BrainFix"
+    ],
+    [
+      "category-ai@domain",
+      "AI"
+    ],
+    [
+      "steam@domain",
+      "Steam"
+    ],
+    [
+      "spotify@domain",
+      "Spotify"
+    ],
+    [
+      "reddit@domain",
+      "Reddit"
+    ],
+    [
+      "youtube@domain",
+      "YouTube"
+    ],
+    [
+      "twitch@domain",
+      "Twitch"
+    ],
+    [
+      "twitter@domain",
+      "Twitter"
+    ],
+    [
+      "tiktok@domain",
+      "TikTok"
+    ],
+    [
+      "discord@classical",
+      "Discord"
+    ],
+    [
+      "speedtest@domain",
+      "Speedtest"
+    ],
+    [
+      "meta@domain",
+      "Meta"
+    ],
+    [
+      "meta@ipcidr",
+      "Meta"
+    ],
+    [
+      "telegram@domain",
+      "Telegram"
+    ],
+    [
+      "telegram@ipcidr",
+      "Telegram"
+    ],
+    [
+      "github@domain",
+      "GitHub"
+    ],
+    [
+      "roblox@domain",
+      "Заблок. сервисы"
+    ],
+    [
+      "AS22697@ipcidr",
+      "Заблок. сервисы"
+    ],
+    [
+      "google@domain",
+      "Google"
+    ],
+    [
+      "refilter@domain",
+      "Заблок. сервисы"
+    ],
+    [
+      "amazon@domain",
+      "CDN"
+    ],
+    [
+      "akamai@domain",
+      "CDN"
+    ],
+    [
+      "cloudflare@domain",
+      "CDN"
+    ],
+    [
+      "digitalocean@domain",
+      "CDN"
+    ],
+    [
+      "fastly@domain",
+      "CDN"
+    ],
+    [
+      "oracle@domain",
+      "CDN"
+    ],
+    [
+      "hetzner@domain",
+      "CDN"
+    ],
+    [
+      "google@ipcidr",
+      "Google"
+    ],
+    [
+      "amazon@ipcidr",
+      "CDN"
+    ],
+    [
+      "akamai@ipcidr",
+      "CDN"
+    ],
+    [
+      "cloudflare@ipcidr",
+      "CDN"
+    ],
+    [
+      "digitalocean@ipcidr",
+      "CDN"
+    ],
+    [
+      "fastly@ipcidr",
+      "CDN"
+    ],
+    [
+      "oracle@ipcidr",
+      "CDN"
+    ],
+    [
+      "hetzner@ipcidr",
+      "CDN"
+    ],
+    [
+      "scaleway@ipcidr",
+      "CDN"
+    ],
+    [
+      "ovh@ipcidr",
+      "CDN"
+    ],
+    [
+      "vultr@ipcidr",
+      "CDN"
+    ],
+    [
+      "vodafone@ipcidr",
+      "CDN"
+    ],
+    [
+      "gcore@ipcidr",
+      "CDN"
+    ],
+    [
+      "cdn77@ipcidr",
+      "CDN"
+    ]
+  ],
+  "minimum_entries": {
+    "adlist@domain": 100000,
+    "refilter@domain": 10000
+  },
+  "allowlist": [
+    {
+      "type": "DOMAIN",
+      "value": "notifications.googleapis.com",
+      "group": "Google",
+      "reason": "Подтверждённая ошибка TLS из-за REJECT"
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "sider.ai",
+      "group": "AI",
+      "reason": "Согласованное исключение для AI-сервиса"
+    },
+    {
+      "type": "DOMAIN",
+      "value": "tv-static.scdn.co",
+      "group": "Spotify",
+      "reason": "Согласованное исключение для Spotify TV"
+    }
+  ],
+  "notes": [
+    "QUIC блокируется до исключений.",
+    "Локальные правила user@classical, специальные исключения Twitch, сложные правила Discord и PASS не входят в упрощённую модель пересечений."
+  ]
+}

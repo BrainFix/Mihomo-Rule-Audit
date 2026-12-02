@@ -175,39 +175,28 @@ def run(args):
             counts[("ip", a, b, status)] += 1
             writer.writerow([a, ar, b, br, routes[a], routes[b]])
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False, sort_keys=True), encoding="utf-8")
-    exceptions = collections.defaultdict(list)
+    exceptions = set()
     for item in cfg["allowlist"]:
-        if item["type"] not in ("DOMAIN", "DOMAIN-SUFFIX") or item["group"] not in routes.values():
+        if item["type"] not in ("DOMAIN", "DOMAIN-SUFFIX"):
             raise ValueError(f"invalid approved exception: {item}")
         rule = ("+." if item["type"] == "DOMAIN-SUFFIX" else "") + item["value"]
         parse_domain(rule)
-        exceptions[item["group"]].append(rule)
-    snippet = ["# Insert after QUIC and before Adlist. Approved exceptions only."]
-    for item in cfg["allowlist"]:
-        snippet.append(f'  - {item["type"]},{item["value"]},{item["group"]}')
-    (generated / "exceptions.yaml").write_text("\n".join(snippet) + "\n", encoding="utf-8")
+        exceptions.add(rule)
+    if not exceptions:
+        raise ValueError("Empty approved allowlist; refusing to generate an empty MRS")
+    src, dst = generated / "allowlist.list", generated / "allowlist.mrs"
+    src.write_text("\n".join(sorted(exceptions)) + "\n", encoding="utf-8")
     if core:
-        for group, rules in exceptions.items():
-            stem = "allow-" + re.sub(r"[^a-zA-Z0-9_-]", "_", group)
-            src, dst = generated / (stem + ".list"), generated / (stem + ".mrs")
-            src.write_text("\n".join(sorted(set(rules))) + "\n", encoding="utf-8")
-            convert(core, "domain", "text", src, dst)
-            roundtrip = generated / (stem + ".roundtrip.txt")
-            convert(core, "domain", "mrs", dst, roundtrip)
-            if set(load_lines(roundtrip)) != set(rules):
-                raise ValueError(f"roundtrip mismatch: {group}")
-        # Offline syntactic validation of approved overrides using real Mihomo.
-        groups = sorted(set(exceptions))
-        test = {"mode":"rule","proxy-groups":[{"name":g,"type":"select","proxies":["DIRECT"]} for g in groups],
-                "rules":[f'{i["type"]},{i["value"]},{i["group"]}' for i in cfg["allowlist"]] + ["MATCH,DIRECT"]}
-        testfile = generated / "test-config.json"
-        testfile.write_text(json.dumps(test, ensure_ascii=False), encoding="utf-8")
-        subprocess.run([str(core), "-t", "-d", str(generated), "-f", str(testfile)], check=True, timeout=60)
-    lines = ["# Mihomo rule audit (trial)", "", f"Sources: {len(all_data)} / {len(order)}",
+        convert(core, "domain", "text", src, dst)
+        roundtrip = generated / "allowlist.roundtrip.txt"
+        convert(core, "domain", "mrs", dst, roundtrip)
+        if set(load_lines(roundtrip)) != exceptions:
+            raise ValueError("Universal allowlist roundtrip mismatch")
+    lines = ["# Mihomo rule audit", "", f"Sources: {len(all_data)} / {len(order)}",
              f"Domain entries: {sum(map(len, domains.values()))}", f"IP entries: {sum(map(len, ips.values()))}",
              f"Domain overlap pairs: {sum(v for k,v in counts.items() if k[0]=='domain')}",
              f"IP overlap pairs: {sum(v for k,v in counts.items() if k[0]=='ip')}", "",
-             "No rules are published. All new Adlist overlaps require review.",
+             "Only explicitly approved exclusions are eligible for publication. New Adlist overlaps require review.",
              "Runtime selector state, PASS, QUIC and classical predicates are not simulated.", "",
              "| Kind | Earlier | Later | Status | Pairs |", "|---|---|---|---|---:|"]
     for (kind,a,b,status), count in sorted(counts.items()):

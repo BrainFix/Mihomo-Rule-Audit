@@ -92,8 +92,13 @@ jobs:
           fi
           (cd validated/publish && sha256sum --check SHA256SUMS)
           mkdir -p published
-          cp validated/publish/*.mrs validated/publish/*.list validated/publish/integration.yaml validated/publish/SHA256SUMS published/
-          git add published/
+          for f in allowlist.mrs allowlist.list integration.yaml SHA256SUMS; do
+            test -s "validated/publish/$f"
+          done
+          # Remove legacy group-specific feeds only after the universal feed passed all tests.
+          git rm --ignore-unmatch -- 'published/allow-*.mrs' 'published/allow-*.list'
+          cp validated/publish/allowlist.mrs validated/publish/allowlist.list validated/publish/integration.yaml validated/publish/SHA256SUMS published/
+          git add -A published/
           if git diff --cached --quiet; then
             echo "Approved exception files have not changed."
             exit 0

@@ -1,14 +1,18 @@
 name: Rule audit
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
   push:
     branches: [main]
     paths:
       - audit.py
       - config.json
+      - compare.py
       - .github/workflows/audit.yml
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: mihomo-rule-audit
   cancel-in-progress: false
@@ -31,9 +35,27 @@ jobs:
           ./mihomo -v
       - name: Audit upstream lists
         run: python3 audit.py --mihomo ./mihomo --output audit-output
+      - name: Retrieve previous successful snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          prev=$(gh run list --workflow audit.yml --branch main --status success --limit 5 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -n "$prev" ]; then
+            gh run download "$prev" --name "mihomo-audit-$prev" --dir baseline
+          else
+            echo "No previous successful run."
+          fi
+      - name: Compare with previous audit
+        run: python3 compare.py --current audit-output --previous baseline
       - name: Summary
-        if: success()
-        run: cat audit-output/report.md >> "$GITHUB_STEP_SUMMARY"
+        if: always()
+        shell: bash
+        run: |
+          for f in audit-output/changes.md audit-output/report.md; do
+            if [ -f "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; echo >> "$GITHUB_STEP_SUMMARY"; fi
+          done
       - name: Save audit results
         if: always()
         uses: actions/upload-artifact@v4

@@ -78,42 +78,51 @@ def runtime_test(core, directory, values):
         with log.open("w", encoding="utf-8") as log_file:
             proc = subprocess.Popen([str(core), "-d", str(directory), "-f", str(f)], stdout=log_file, stderr=subprocess.STDOUT)
             try:
-                for _ in range(100):
-                    if proc.poll() is not None:
-                        raise RuntimeError("Mihomo exited during runtime test")
-                    try:
-                        with socket.create_connection(("127.0.0.1", port), timeout=.2):
-                            break
-                    except OSError:
-                        time.sleep(.1)
-                else:
-                    raise RuntimeError("Mihomo proxy did not start")
-                for name in sorted(allowed | denied):
+                def request(name, timeout=5):
                     result = b""
-                    try:
-                        with socket.create_connection(("127.0.0.1", port), timeout=5) as conn:
-                            conn.settimeout(5)
-                            dest = f"{name}:{server.server_port}"
-                            conn.sendall(f"CONNECT {dest} HTTP/1.1\r\nHost: {dest}\r\n\r\n".encode())
-                            headers = b""
-                            while b"\r\n\r\n" not in headers and len(headers) < 65536:
+                    with socket.create_connection(("127.0.0.1", port), timeout=timeout) as conn:
+                        conn.settimeout(timeout)
+                        dest = f"{name}:{server.server_port}"
+                        conn.sendall(f"CONNECT {dest} HTTP/1.1\r\nHost: {dest}\r\n\r\n".encode())
+                        headers = b""
+                        while b"\r\n\r\n" not in headers and len(headers) < 65536:
+                            chunk = conn.recv(4096)
+                            if not chunk:
+                                break
+                            headers += chunk
+                        if headers.startswith(b"HTTP/1.1 200") or headers.startswith(b"HTTP/1.0 200"):
+                            conn.sendall(f"GET / HTTP/1.1\r\nHost: {name}\r\nConnection: close\r\n\r\n".encode())
+                            while True:
                                 chunk = conn.recv(4096)
                                 if not chunk:
                                     break
-                                headers += chunk
-                            if headers.startswith(b"HTTP/1.1 200") or headers.startswith(b"HTTP/1.0 200"):
-                                conn.sendall(f"GET / HTTP/1.1\r\nHost: {name}\r\nConnection: close\r\n\r\n".encode())
-                                while True:
-                                    chunk = conn.recv(4096)
-                                    if not chunk:
-                                        break
-                                    result += chunk
-                                    if marker in result:
-                                        break
+                                result += chunk
+                                if marker in result:
+                                    break
+                    return marker in result
+
+                # Listening does not prove that providers and local routing are
+                # initialized. Require an actual allowed HTTP request before tests.
+                deadline = time.monotonic() + 15
+                while time.monotonic() < deadline:
+                    if proc.poll() is not None:
+                        raise RuntimeError("Mihomo exited during runtime test")
+                    try:
+                        if request(clean, timeout=1):
+                            break
+                    except (OSError, TimeoutError):
+                        pass
+                    time.sleep(.1)
+                else:
+                    raise RuntimeError("Mihomo did not serve the local readiness request")
+                print("Runtime readiness: local HTTP origin reached.")
+                for name in sorted(allowed | denied):
+                    try:
+                        passed = request(name)
                     except (OSError, TimeoutError):
                         if name in allowed:
                             raise
-                    passed = marker in result
+                        passed = False
                     if passed != (name in allowed):
                         raise AssertionError(f"Unexpected proxy result: {name}, allowed={passed}")
                     print(f"Runtime: {name}: {'PASS' if passed else 'REJECT'}")

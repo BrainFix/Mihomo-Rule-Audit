@@ -9,6 +9,7 @@ on:
       - audit.py
       - config.json
       - compare.py
+      - prepare_publish.py
       - .github/workflows/audit.yml
 permissions:
   contents: read
@@ -49,6 +50,8 @@ jobs:
           fi
       - name: Compare with previous audit
         run: python3 compare.py --current audit-output --previous baseline
+      - name: Validate MRS providers for publication
+        run: python3 prepare_publish.py --mihomo ./mihomo --output audit-output
       - name: Summary
         if: always()
         shell: bash
@@ -64,3 +67,38 @@ jobs:
           path: audit-output/
           if-no-files-found: warn
           retention-days: 14
+  publish:
+    needs: audit
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: mihomo-audit-${{ github.run_id }}
+          path: validated
+      - name: Publish only validated exception files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "Main changed during audit; refusing to publish a stale snapshot."
+            exit 1
+          fi
+          (cd validated/publish && sha256sum --check SHA256SUMS)
+          mkdir -p published
+          cp validated/publish/*.mrs validated/publish/*.list validated/publish/integration.yaml validated/publish/SHA256SUMS published/
+          git add published/
+          if git diff --cached --quiet; then
+            echo "Approved exception files have not changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish validated Mihomo exceptions"
+          git push origin HEAD:main

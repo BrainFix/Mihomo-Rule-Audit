@@ -401,6 +401,11 @@
       "type": "DOMAIN",
       "value": "tv-static.scdn.co",
       "reason": "Статические ресурсы интерфейса Spotify TV."
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "homeconnectegw.com",
+      "reason": "Решение владельца: Issue #1, комментарий 7362577099."
     }
   ],
   "notes": [

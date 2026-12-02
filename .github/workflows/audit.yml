@@ -129,7 +129,8 @@ jobs:
           done
           cp validated/publish/allowlist.mrs validated/publish/allowlist.list validated/publish/integration.yaml validated/publish/SHA256SUMS published/
           mkdir -p state
-          cp validated/manifest.json validated/domain-overlaps.tsv validated/ip-overlaps.tsv state/
+          test -s validated/review-policy-version
+          cp validated/manifest.json validated/domain-overlaps.tsv validated/ip-overlaps.tsv validated/review-policy-version state/
           git add -A published/ state/
           if git diff --cached --quiet; then
             echo "Approved exceptions and audit snapshot have not changed."

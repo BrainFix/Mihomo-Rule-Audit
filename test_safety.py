@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regression tests: failure must stop the validation path."""
 import argparse
+import csv
 import json
 import pathlib
 import tempfile
@@ -56,6 +57,48 @@ class Safety(unittest.TestCase):
         self.assertEqual(review.classify(r,[])["severity"],"low")
         r["status"]="approved-exception"
         self.assertIsNone(review.classify(r,[]))
+
+    def test_brainfix_priority(self):
+        r={"earlier_source":"adlist@domain","earlier_group":"REJECT",
+           "later_source":"brainfix@domain","later_group":"BrainFix",
+           "earlier_rule":"+.logs.example.com","later_rule":"+.example.com",
+           "status":"review-adlist"}
+        self.assertEqual(review.classify(r,[])["severity"],"medium")
+        self.assertEqual(review.classify({**r,"earlier_rule":"+.example.com"},[])["severity"],"high")
+        self.assertEqual(review.classify({**r,"earlier_rule":"+.com"},[])["severity"],"high")
+        self.assertEqual(review.classify({**r,"earlier_rule":"api.example.com"},[])["severity"],"high")
+        self.assertIsNone(review.classify(r,[{"type":"DOMAIN-SUFFIX","value":"logs.example.com"}]))
+        self.assertIsNone(review.classify({**r,"status":"approved-exception"},[]))
+        self.assertEqual(review.classify({**r,"later_source":"google@domain","later_group":"Google"},[])["severity"],"low")
+
+    def test_brainfix_policy_migration_once(self):
+        r={"earlier_source":"adlist@domain","earlier_group":"REJECT",
+           "later_source":"brainfix@domain","later_group":"BrainFix",
+           "earlier_rule":"+.logs.example.com","later_rule":"+.example.com",
+           "status":"review-adlist"}
+        other={**r,"later_source":"google@domain","later_group":"Google"}
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d)
+            old=root/"old"; current=root/"current"; old.mkdir(); current.mkdir()
+            (root/"config.json").write_text(json.dumps({"allowlist":[]}))
+            (root/"decisions.json").write_text(json.dumps({"rejected":[]}))
+            def write_rows(folder, items):
+                with (folder/"domain-overlaps.tsv").open("w",encoding="utf-8",newline="") as f:
+                    writer=csv.DictWriter(f,fieldnames=list(r),delimiter="\t")
+                    writer.writeheader(); writer.writerows(items)
+                (folder/"ip-overlaps.tsv").write_text("a\tb\n")
+            write_rows(old,[r,other]); write_rows(current,[r,other])
+            with patch("review.ROOT",root):
+                review.run(current,old)
+                result=json.loads((current/"review.json").read_text())
+                self.assertEqual([(i["group"],i["severity"]) for i in result["alerts"]],[("BrainFix","medium")])
+                self.assertEqual((current/review.POLICY_MARKER).read_text().strip(),review.REVIEW_POLICY_VERSION)
+                (old/review.POLICY_MARKER).write_text(review.REVIEW_POLICY_VERSION+"\n")
+                review.run(current,old)
+                self.assertEqual(json.loads((current/"review.json").read_text())["alerts"],[])
+                write_rows(current,[r,other,{**r,"earlier_rule":"+.metrics.example.com"}])
+                review.run(current,old)
+                self.assertEqual([i["pattern"] for i in json.loads((current/"review.json").read_text())["alerts"]],["+.metrics.example.com"])
 
     def test_issue_dedup_and_noop(self):
         i={"kind":"adlist","pattern":"api.example.com","group":"Google","severity":"high"}

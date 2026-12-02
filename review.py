@@ -7,6 +7,8 @@ from pathlib import Path
 from audit import parse_domain, intersection
 
 ROOT = Path(__file__).resolve().parent
+REVIEW_POLICY_VERSION = "2"
+POLICY_MARKER = "review-policy-version"
 INFRA = {"CDN", "Заблок. сервисы"}
 KNOWN = {("AI", "Google"), ("AI", "GitHub"), ("AI", "Meta"), ("AI", "Twitter"),
          ("YouTube", "Google"), ("BrainFix", "Google")}
@@ -41,7 +43,12 @@ def classify(row, rejected):
         labels = set(name.split("."))
         noisy = any(label in NOISY or label.startswith(("beacons", "adservice", "telemetry")) for label in labels)
         functional = any(label in FUNCTIONAL or label.startswith(("notifications-", "auth-", "login-", "api-")) for label in labels)
-        if b in INFRA:
+        if row.get("later_source") == "brainfix@domain":
+            if effective == parse_domain(row["later_rule"]) or functional:
+                severity, reason = "high", "Personal rule fully blocked or possible functional endpoint; not verified"
+            else:
+                severity, reason = "medium", "Personal rule partially blocked; telemetry-like names do not lower priority"
+        elif b in INFRA:
             severity, reason = "low", "Shared infrastructure or generic routing list"
         elif noisy:
             severity, reason = "low", "Advertising/telemetry-like name; heuristic only"
@@ -98,7 +105,12 @@ def run(current, previous):
     all_items = collect(current, rejected)
     prior = collect(previous, rejected) if previous and (previous / "domain-overlaps.tsv").is_file() else all_items
     level = {"low":0,"medium":1,"high":2}
-    new = [v for k,v in all_items.items() if k not in prior or level[v["severity"]] > level[prior[k]["severity"]]]
+    marker = previous / POLICY_MARKER if previous else None
+    migrating = not (marker and marker.is_file() and marker.read_text(encoding="utf-8").strip() == REVIEW_POLICY_VERSION)
+    # Previous raw overlaps are reclassified with the current code. Explicitly
+    # surface existing unresolved personal conflicts once when upgrading policy.
+    new = [v for k,v in all_items.items() if k not in prior or level[v["severity"]] > level[prior[k]["severity"]]
+           or (migrating and v["kind"] == "adlist" and v["group"] == "BrainFix")]
     ordered = lambda values: sorted(values, key=lambda x:(-level[x["severity"]],key(x)))
     alerts = ordered(v for v in new if v["severity"] != "low")
     full = ordered(all_items.values())
@@ -107,6 +119,7 @@ def run(current, previous):
         "\n".join(f"- {s}: {sum(i['severity']==s for i in full)} total; {sum(i['severity']==s for i in new)} new" for s in ("high","medium","low"))+
         f"\n- New notification candidates: {len(alerts)}\n- Approved exceptions: {len(cfg['allowlist'])}; rejected decisions: {len(rejected)}\n",
         encoding="utf-8")
+    (current / POLICY_MARKER).write_text(REVIEW_POLICY_VERSION+"\n", encoding="utf-8")
     print(f"Review: {len(full)} candidates, {len(new)} new, {len(alerts)} notification candidates.")
 
 if __name__ == "__main__":

@@ -1,11 +1,8 @@
-# Merge these entries into the existing rule-providers section.
+# Merge this entry into existing rule-providers.
 rule-providers:
-  allow-Google: {type: http, behavior: domain, format: mrs, interval: 21600, url: https://raw.githubusercontent.com/BrainFix/Mihomo-Rule-Audit/main/published/allow-Google.mrs}
-  allow-AI: {type: http, behavior: domain, format: mrs, interval: 21600, url: https://raw.githubusercontent.com/BrainFix/Mihomo-Rule-Audit/main/published/allow-AI.mrs}
-  allow-Spotify: {type: http, behavior: domain, format: mrs, interval: 21600, url: https://raw.githubusercontent.com/BrainFix/Mihomo-Rule-Audit/main/published/allow-Spotify.mrs}
+  allowlist@domain: {type: http, behavior: domain, format: mrs, interval: 21600, url: https://raw.githubusercontent.com/BrainFix/Mihomo-Rule-Audit/main/published/allowlist.mrs}
 
-# Insert immediately after QUIC, before Adlist.
+# Replace the old Adlist REJECT line and remove old exception rules. Keep all other rules.
 rules:
-  - RULE-SET,allow-Google,Google
-  - RULE-SET,allow-AI,AI
-  - RULE-SET,allow-Spotify,Spotify
+  - RULE-SET,quic@inline,REJECT
+  - AND,((RULE-SET,adlist@domain),(NOT,((RULE-SET,allowlist@domain)))),REJECT

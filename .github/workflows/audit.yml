@@ -1,0 +1,44 @@
+name: Rule audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - audit.py
+      - config.json
+      - .github/workflows/audit.yml
+permissions:
+  contents: read
+concurrency:
+  group: mihomo-rule-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Algorithm self-tests
+        run: python3 audit.py --selftest
+      - name: Download pinned Mihomo
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --max-time 180 --output mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.34/mihomo-linux-amd64-compatible-v1.19.34.gz
+          echo '2763f5b414527f7baf6dc57e3f82f3ab561eedf34bfd7c2f2cde1f7e592efe06  mihomo.gz' | sha256sum --check
+          gzip -dc mihomo.gz > mihomo
+          chmod +x mihomo
+          ./mihomo -v
+      - name: Audit upstream lists
+        run: python3 audit.py --mihomo ./mihomo --output audit-output
+      - name: Summary
+        if: success()
+        run: cat audit-output/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save audit results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mihomo-audit-${{ github.run_id }}
+          path: audit-output/
+          if-no-files-found: warn
+          retention-days: 14

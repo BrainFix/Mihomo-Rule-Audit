@@ -49,6 +49,22 @@ def compare(current, previous):
             review = len(candidates)
             write_table(current / "new-adlist-review.tsv", h2, candidates)
             lines.append(f"- New or changed Adlist candidates requiring review: {review}")
+    if (current / "lifecycle.json").is_file():
+        now = json.loads((current / "lifecycle.json").read_text(encoding="utf-8"))
+        before = json.loads((previous / "lifecycle.json").read_text(encoding="utf-8")) if (previous / "lifecycle.json").is_file() else None
+        lines += ["", "## Decision lifecycle"]
+        for kind in ("approved", "rejected"):
+            active, archived = now[kind]["active"], now[kind]["archived"]
+            lines.append(f"- {kind}: {len(active)} active, {len(archived)} archived")
+            if before is not None:
+                def keys(items):
+                    return {(i["type"], i["value"]) for i in items}
+                for label, changed_rules in (
+                    ("Archived", keys(before[kind]["active"]) & keys(archived)),
+                    ("Restored", keys(before[kind]["archived"]) & keys(active))):
+                    for typ, value in sorted(changed_rules):
+                        lines.append(f"  - {label}: {typ} {value}")
+        lines.append(f"- Technical fallback www.ru: {now['technical_fallback']}")
     if warnings:
         lines += ["", "## Safety warnings", *["- " + w for w in warnings]]
     if not changed and not review:

@@ -169,7 +169,7 @@ proxy-groups:
     proxies: [Заблок. сервисы, Fallback, Fastest, PASS, DIRECT]
 
 rule-providers:
-  allowlist@domain: { <<: *domain, interval: 21600, url: https://raw.githubusercontent.com/BrainFix/Mihomo-Rule-Audit/main/published/allowlist.mrs }
+  allowlist@domain: { <<: *domain, interval: 86400, url: https://raw.githubusercontent.com/BrainFix/Mihomo-Rule-Audit/main/published/allowlist.mrs }
   adlist@domain: { <<: *domain, url: https://github.com/zxc-rv/ad-filter/releases/latest/download/adlist.mrs }
   akamai@domain: { <<: *domain, url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/akamai.mrs }
   akamai@ipcidr: { <<: *ipcidr, url: https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/akamai@ipcidr.mrs }

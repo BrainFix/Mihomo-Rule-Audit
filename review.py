@@ -125,6 +125,8 @@ def run(current, previous):
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     log = json.loads((ROOT / "decisions.json").read_text(encoding="utf-8"))
     rejected = validate_decisions(cfg, log)
+    # Archived decisions still define the owner's authorized scope. A returning
+    # Adlist intersection automatically activates them before review.
     all_items = collect(current, rejected)
     prior = collect(previous, rejected) if previous and (previous / "domain-overlaps.tsv").is_file() else all_items
     marker = previous / POLICY_MARKER if previous else None

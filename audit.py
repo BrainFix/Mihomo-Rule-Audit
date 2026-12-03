@@ -60,6 +60,31 @@ def intersection(a, b):
         return a
     return None
 
+TECHNICAL_FALLBACK = "www.ru"
+
+def decision_pattern(item):
+    if item["type"] not in ("DOMAIN", "DOMAIN-SUFFIX"):
+        raise ValueError(f"Invalid decision type: {item}")
+    return parse_domain(("+." if item["type"] == "DOMAIN-SUFFIX" else "") + item["value"])
+
+def decision_lifecycle(adlist, approved, rejected):
+    """The decision registries are permanent; activity is derived from the full Adlist."""
+    blocked = {parse_domain(rule) for rule in adlist}
+    result = {"approved": {"active": [], "archived": []},
+              "rejected": {"active": [], "archived": []}}
+    for kind, entries in (("approved", approved), ("rejected", rejected)):
+        for item in entries:
+            pattern = decision_pattern(item)
+            state = "active" if any(intersection(pattern, rule) is not None
+                                    for rule in blocked) else "archived"
+            result[kind][state].append(item)
+    result["technical_fallback"] = not result["approved"]["active"]
+    return result
+
+def publication_values(lifecycle):
+    return {("+." if item["type"] == "DOMAIN-SUFFIX" else "") + item["value"]
+            for item in lifecycle["approved"]["active"]} or {TECHNICAL_FALLBACK}
+
 def domain_pairs(data, order):
     index = collections.defaultdict(list)
     for name in order:
@@ -160,12 +185,15 @@ def run(args):
             all_data[name], manifest[name] = lines, info
     domains = {n: v for n, v in all_data.items() if cfg["sources"][n]["behavior"] == "domain"}
     ips = {n: v for n, v in all_data.items() if cfg["sources"][n]["behavior"] == "ipcidr"}
+    decisions = json.loads((ROOT / "decisions.json").read_text(encoding="utf-8"))
+    lifecycle = decision_lifecycle(domains["adlist@domain"], cfg["allowlist"], decisions["rejected"])
+    (out / "lifecycle.json").write_text(json.dumps(lifecycle, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     counts = collections.Counter()
     with (out / "domain-overlaps.tsv").open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file, delimiter="\t")
         writer.writerow(["earlier_source","earlier_rule","later_source","later_rule","earlier_group","later_group","status"])
         for a, ar, b, br in domain_pairs(domains, order):
-            status = approved_status(a, ar, b, br, cfg["allowlist"], routes)
+            status = approved_status(a, ar, b, br, lifecycle["approved"]["active"], routes)
             counts[("domain", a, b, status)] += 1
             writer.writerow([a, ar, b, br, routes[a], routes[b], status])
     with (out / "ip-overlaps.tsv").open("w", encoding="utf-8", newline="") as file:
@@ -176,15 +204,7 @@ def run(args):
             counts[("ip", a, b, status)] += 1
             writer.writerow([a, ar, b, br, routes[a], routes[b]])
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False, sort_keys=True), encoding="utf-8")
-    exceptions = set()
-    for item in cfg["allowlist"]:
-        if item["type"] not in ("DOMAIN", "DOMAIN-SUFFIX"):
-            raise ValueError(f"invalid approved exception: {item}")
-        rule = ("+." if item["type"] == "DOMAIN-SUFFIX" else "") + item["value"]
-        parse_domain(rule)
-        exceptions.add(rule)
-    if not exceptions:
-        raise ValueError("Empty approved allowlist; refusing to generate an empty MRS")
+    exceptions = publication_values(lifecycle)
     src, dst = generated / "allowlist.list", generated / "allowlist.mrs"
     src.write_text("\n".join(sorted(exceptions)) + "\n", encoding="utf-8")
     if core:
@@ -197,7 +217,9 @@ def run(args):
              f"Domain entries: {sum(map(len, domains.values()))}", f"IP entries: {sum(map(len, ips.values()))}",
              f"Domain overlap pairs: {sum(v for k,v in counts.items() if k[0]=='domain')}",
              f"IP overlap pairs: {sum(v for k,v in counts.items() if k[0]=='ip')}", "",
-             "Only explicitly approved exclusions are eligible for publication. New Adlist overlaps require review.",
+             "Only active approved exceptions are published; www.ru is the technical fallback when none are active.",
+             f"Approved decisions: {len(lifecycle['approved']['active'])} active, {len(lifecycle['approved']['archived'])} archived.",
+             f"Rejected decisions: {len(lifecycle['rejected']['active'])} active, {len(lifecycle['rejected']['archived'])} archived.",
              "Runtime selector state, PASS, QUIC and classical predicates are not simulated.", "",
              "| Kind | Earlier | Later | Status | Pairs |", "|---|---|---|---|---:|"]
     for (kind,a,b,status), count in sorted(counts.items()):

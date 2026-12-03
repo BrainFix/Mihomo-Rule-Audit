@@ -10,6 +10,7 @@ import subprocess
 import threading
 import time
 from pathlib import Path
+from audit import decision_lifecycle, publication_values, load_lines
 
 ROOT = Path(__file__).resolve().parent
 BASE = "https://raw.githubusercontent.com/BrainFix/Mihomo-Rule-Audit/main/published"
@@ -145,9 +146,14 @@ def runtime_test(core, directory, values):
 def run(core, output):
     output, core = output.resolve(), core.resolve()
     config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
-    values = {("+." if i["type"] == "DOMAIN-SUFFIX" else "") + i["value"] for i in config["allowlist"]}
-    if not values:
-        raise ValueError("Empty approved allowlist")
+    decisions = json.loads((ROOT / "decisions.json").read_text(encoding="utf-8"))
+    # Decode the actual input MRS again and independently verify the activity snapshot.
+    ad_check = output / "generated" / "publication-adlist-check.txt"
+    convert(core, "mrs", output / "raw" / "adlist@domain.mrs", ad_check)
+    lifecycle = decision_lifecycle(load_lines(ad_check), config["allowlist"], decisions["rejected"])
+    if lifecycle != json.loads((output / "lifecycle.json").read_text(encoding="utf-8")):
+        raise ValueError("Decision lifecycle differs from validated Adlist")
+    values = publication_values(lifecycle)
     stage = output / "publish"
     stage.mkdir(exist_ok=False)
     target = stage / "allowlist.mrs"
@@ -166,12 +172,12 @@ def run(core, output):
     snippet = ["# Merge these providers into the existing rule-providers section.",
                "rule-providers:",
                "  adlist@domain: {type: http, behavior: domain, format: mrs, interval: 86400, url: https://github.com/zxc-rv/ad-filter/releases/latest/download/adlist.mrs}",
-               f"  allowlist@domain: {{type: http, behavior: domain, format: mrs, interval: 21600, url: {BASE}/allowlist.mrs}}",
+               f"  allowlist@domain: {{type: http, behavior: domain, format: mrs, interval: 86400, url: {BASE}/allowlist.mrs}}",
                "", "# Place the following rule before ordinary routing rules.",
                "rules:", "  - " + BLOCK]
     (stage / "integration.yaml").write_text("\n".join(snippet)+"\n", encoding="utf-8")
     (stage / "SHA256SUMS").write_text(f"{hashlib.sha256(target.read_bytes()).hexdigest()}  {target.name}\n", encoding="utf-8")
-    print(f"Publication validated: one universal allowlist, {len(values)} approved exceptions.")
+    print(f"Publication validated: one universal allowlist, {len(values)} published rules.")
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()

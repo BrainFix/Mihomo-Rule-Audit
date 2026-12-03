@@ -18,6 +18,39 @@ import issue_decision
 CORE=None
 
 class Safety(unittest.TestCase):
+    def test_decision_lifecycle(self):
+        def decision(name, suffix=False):
+            return {"type":"DOMAIN-SUFFIX" if suffix else "DOMAIN", "value":name, "reason":"test"}
+        approved = [decision("api.example.com"), decision("zone.example.net", True)]
+        rejected = [decision("deny.example.org", True)]
+        active = audit.decision_lifecycle(
+            ["+.example.com", "child.zone.example.net", "deny.example.org"], approved, rejected)
+        self.assertEqual(active["approved"]["active"], approved)
+        self.assertEqual(active["rejected"]["active"], rejected)
+        self.assertEqual(audit.publication_values(active), {"api.example.com", "+.zone.example.net"})
+        # A child alone cannot activate an exact-domain exception.
+        # Similar textual suffixes are not DNS subdomains.
+        inactive = audit.decision_lifecycle(
+            ["child.api.example.com", "notzone.example.net", "notdeny.example.org"], approved, rejected)
+        self.assertEqual(inactive["approved"]["archived"], approved)
+        self.assertEqual(inactive["rejected"]["archived"], rejected)
+        self.assertTrue(inactive["technical_fallback"])
+        self.assertEqual(audit.publication_values(inactive), {"www.ru"})
+        restored = audit.decision_lifecycle(
+            ["api.example.com", "+.child.deny.example.org"], approved, rejected)
+        self.assertEqual(restored["approved"]["active"], approved[:1])
+        self.assertEqual(restored["rejected"]["active"], rejected)
+        self.assertEqual(audit.publication_values(restored), {"api.example.com"})
+        self.assertFalse(restored["technical_fallback"])
+        row = {"earlier_source":"adlist@domain", "earlier_group":"REJECT",
+               "later_group":"Google", "later_rule":"+.example.com",
+               "earlier_rule":"api.example.com", "status":"approved-exception"}
+        self.assertIsNone(review.classify(row, rejected))
+        row.update(earlier_rule="+.child.deny.example.org", later_rule="+.example.org", status="review-adlist")
+        self.assertIsNone(review.classify(row, rejected))
+        row.update(earlier_rule="api.other.example.org", later_rule="+.example.org")
+        self.assertEqual(review.classify(row, rejected)["severity"], "high")
+
     def test_failed_download(self):
         with tempfile.TemporaryDirectory() as d:
             target=pathlib.Path(d)/"source.mrs"

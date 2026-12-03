@@ -165,7 +165,8 @@ jobs:
           cp validated/publish/allowlist.mrs validated/publish/allowlist.list validated/publish/integration.yaml validated/publish/SHA256SUMS published/
           mkdir -p state
           test -s validated/review-policy-version
-          cp validated/manifest.json validated/domain-overlaps.tsv validated/ip-overlaps.tsv validated/review-policy-version state/
+          test -s validated/lifecycle.json
+          cp validated/manifest.json validated/domain-overlaps.tsv validated/ip-overlaps.tsv validated/review-policy-version validated/lifecycle.json state/
           git add -A published/ state/
           if [ "$GITHUB_EVENT_NAME" = "issue_comment" ] || [ "$GITHUB_EVENT_NAME" = "issues" ]; then
             (cd validated/decision && sha256sum --check SHA256SUMS)

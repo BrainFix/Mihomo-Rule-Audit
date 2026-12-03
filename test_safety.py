@@ -94,6 +94,9 @@ class Safety(unittest.TestCase):
                 result=json.loads((current/"review.json").read_text())
                 self.assertEqual([(i["group"],i["severity"]) for i in result["alerts"]],[("BrainFix","medium")])
                 self.assertEqual((current/review.POLICY_MARKER).read_text().strip(),review.REVIEW_POLICY_VERSION)
+                (old/review.POLICY_MARKER).write_text("3\n")
+                review.run(current,old)
+                self.assertEqual(json.loads((current/"review.json").read_text())["alerts"],[])
                 (old/review.POLICY_MARKER).write_text(review.REVIEW_POLICY_VERSION+"\n")
                 review.run(current,old)
                 self.assertEqual(json.loads((current/"review.json").read_text())["alerts"],[])
@@ -118,7 +121,11 @@ class Safety(unittest.TestCase):
         self.assertEqual(rank("tnc16-normal-ie.tiktokv.eu","TikTok"),"high")
         self.assertEqual(rank("tnc-boot.tiktokv.com","TikTok"),"high")
         self.assertEqual(rank("tnc-boot.example.com","TikTok"),"medium")
-        self.assertEqual(rank("androidtvchannels-pa.googleapis.com"),"high")
+        # Former explicitly selected names now use the same criteria as any other name.
+        self.assertEqual(rank("androidtvchannels-pa.googleapis.com"),"medium")
+        self.assertEqual(rank("frontier.musical.ly","TikTok"),"medium")
+        self.assertEqual(rank("kaggle.io","AI"),"medium")
+        self.assertEqual(rank("update.fbsbx.com","Meta"),"high")
         # A mere coincident suffix does not make an ambiguous address functional.
         self.assertEqual(rank("unknown.example.com"),"medium")
 
@@ -147,7 +154,14 @@ class Safety(unittest.TestCase):
                 review.run(current,old)
                 result=json.loads((current/"review.json").read_text())
                 self.assertEqual({i["pattern"] for i in result["alerts"]},
-                                 {"+.tnc-boot.tiktokv.com","+.api.new.example.com"})
+                                 {"+.api.new.example.com"})
+                # A genuinely new TNC-family endpoint is still significant.
+                write(current,historical+added+[row("tnc-new.tiktokv.com","TikTok","tiktok@domain")])
+                review.run(current,old)
+                self.assertEqual({i["pattern"] for i in json.loads(
+                    (current/"review.json").read_text())["alerts"]},
+                    {"+.api.new.example.com","+.tnc-new.tiktokv.com"})
+                write(current,historical+added)
                 self.assertEqual(len(result["all"]),7)
                 (old/review.POLICY_MARKER).write_text(review.REVIEW_POLICY_VERSION+"\n")
                 review.run(current,old)

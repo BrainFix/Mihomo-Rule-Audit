@@ -8,7 +8,7 @@ from pathlib import Path
 from audit import parse_domain, intersection
 
 ROOT = Path(__file__).resolve().parent
-REVIEW_POLICY_VERSION = "3"
+REVIEW_POLICY_VERSION = "4"
 POLICY_MARKER = "review-policy-version"
 INFRA = {"CDN", "Заблок. сервисы"}
 KNOWN = {("AI", "Google"), ("AI", "GitHub"), ("AI", "Meta"), ("AI", "Twitter"),
@@ -25,9 +25,6 @@ HOSTING = {"run.app", "web.app", "firebaseapp.com", "appspot.com",
            "cloudfunctions.net", "github.io"}
 NOISE_ZONES = {"adsense.com", "google-analytics.com", "facebookads.com",
                "bzr.openai.com", "bzrcdn.openai.com", "dit.whatsapp.net"}
-# Specific historical candidates from the policy-3 review, not proven failures.
-FOCUS = {"tnc-boot.tiktokv.com", "frontier.musical.ly",
-         "androidtvchannels-pa.googleapis.com", "kaggle.io", "update.fbsbx.com"}
 TIKTOK_ZONES = {"tiktokv.com", "tiktokv.eu", "tiktokv.us", "musical.ly"}
 NOISE_TOKEN = re.compile(r"(?:logs?|rtlog|xlog|applog|logger|analytics|metrics|beacons?|telemetry|adservice)\d*")
 TNC_LABEL = re.compile(r"^tnc(?:\d+|-|$)")
@@ -62,7 +59,7 @@ def classify(row, rejected):
         noisy = within(name, NOISE_ZONES) or any(
             token in NOISY or NOISE_TOKEN.fullmatch(token) for token in tokens)
         functional = any(label in FUNCTIONAL or label.startswith(("notifications-", "auth-", "login-", "api-")) for label in labels)
-        service_functional = name in FOCUS or (
+        service_functional = (
             b == "TikTok" and within(name, TIKTOK_ZONES) and
             any(TNC_LABEL.match(label) for label in labels))
         if row.get("later_source") == "brainfix@domain":
@@ -131,13 +128,12 @@ def run(current, previous):
     all_items = collect(current, rejected)
     prior = collect(previous, rejected) if previous and (previous / "domain-overlaps.tsv").is_file() else all_items
     marker = previous / POLICY_MARKER if previous else None
-    migrating = not (marker and marker.is_file() and marker.read_text(encoding="utf-8").strip() == REVIEW_POLICY_VERSION)
-    # Revisit only personal conflicts and a small explicit shortlist once.
-    # Do not flood Issues with all historical candidates.
+    previous_policy = marker.read_text(encoding="utf-8").strip() if marker and marker.is_file() else ""
+    # BrainFix review was introduced before policy 3; policy 4 does not
+    # change its classification or reopen historical candidates.
+    migrating_personal = previous_policy not in {"3", REVIEW_POLICY_VERSION}
     new = [v for k,v in all_items.items() if k not in prior or LEVEL[v["severity"]] > LEVEL[prior[k]["severity"]]
-           or (migrating and v["kind"] == "adlist" and (
-               v["group"] == "BrainFix" or
-               (v["severity"] == "high" and parse_domain(v["pattern"])[0] in FOCUS)))]
+           or (migrating_personal and v["kind"] == "adlist" and v["group"] == "BrainFix")]
     ordered = lambda values: sorted(values, key=lambda x:(-LEVEL[x["severity"]],key(x)))
     alerts = ordered(v for v in new if v["severity"] == "high" or
                      (v["severity"] == "medium" and (v["group"] == "BrainFix" or v["kind"] == "routing")))

@@ -198,6 +198,11 @@ def plan(command, name, items, count, rows, cfg, log, issue_number, comment_id):
         raise DecisionError("Команда пересекается с противоположным ранее принятым решением. Нужна ручная проверка.")
     already = review.covered(pattern, destination)
     if not already:
+        # A broader decision replaces only rules fully contained in its scope.
+        # Never change the opposite list or widen the explicitly selected zone.
+        destination[:] = [i for i in destination if
+                          intersection((i["value"].lower(), i["type"] == "DOMAIN-SUFFIX"), pattern)
+                          != (i["value"].lower(), i["type"] == "DOMAIN-SUFFIX")]
         destination.append({"type":"DOMAIN-SUFFIX" if suffix else "DOMAIN", "value":name,
                             "reason":f"Решение владельца: Issue #{issue_number}, комментарий {comment_id}."})
     review.validate_decisions(cfg, log)

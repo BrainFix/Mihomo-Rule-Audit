@@ -219,7 +219,10 @@ class Safety(unittest.TestCase):
         self.assertFalse(decide("разрешить","logs.example.com")["close"])
         self.assertTrue(decide("разрешить","logs.example.com")["already"])
         self.assertTrue(decide("разрешить-зону","example.com")["close"])
-        self.assertEqual(len(cfg["allowlist"]),2)
+        self.assertEqual([(i["type"],i["value"]) for i in cfg["allowlist"]],
+                         [("DOMAIN-SUFFIX","example.com")])
+        self.assertTrue(decide("разрешить","logs.example.com")["already"])
+        self.assertEqual(len(cfg["allowlist"]),1)
         with self.assertRaises(issue_decision.DecisionError):
             decide("отклонить","logs.example.com")
         cfg={"allowlist":[]}
@@ -232,6 +235,43 @@ class Safety(unittest.TestCase):
         self.assertFalse(issue_decision.plan("отклонить","logs.example.com",items+[routing],2,[r],cfg,log,1,20)["close"])
         with self.assertRaises(issue_decision.DecisionError):
             issue_decision.issue_rows({**issue,"body":body.replace("logs.example.com","other.example.com")})
+
+    def test_broader_decisions_remove_only_covered_entries(self):
+        def row(pattern):
+            return {"earlier_source":"adlist@domain","earlier_group":"REJECT",
+                    "later_source":"google@domain","later_group":"Google",
+                    "earlier_rule":pattern,"later_rule":pattern,"status":"review-adlist"}
+        rows=[row(p) for p in ("example.com","+.example.com","api.example.com",
+                               "+.child.example.com","notexample.com","+.other.com")]
+        items=[review.classify(r,[]) for r in rows]
+        for reject in (False,True):
+            cfg={"allowlist":[]}; log={"rejected":[]}
+            dest=log["rejected"] if reject else cfg["allowlist"]
+            def decide(index,cmd=None):
+                item=items[index]
+                return issue_decision.plan(cmd or ("отклонить" if reject else
+                    ("разрешить-зону" if item["pattern"].startswith("+.") else "разрешить")),
+                    audit.parse_domain(item["pattern"])[0],[item],1,rows,cfg,log,1,20)
+            for index in (0,2,3,4,5):
+                decide(index)
+            self.assertEqual(len(dest),5)
+            decide(1)
+            self.assertEqual({(i["type"],i["value"]) for i in dest},
+                {("DOMAIN-SUFFIX","example.com"),("DOMAIN","notexample.com"),
+                 ("DOMAIN-SUFFIX","other.com")})
+            before=list(dest)
+            for index in (0,1,2,3):
+                self.assertTrue(decide(index)["already"])
+            self.assertEqual(dest,before)
+            # Opposite decisions must not be deleted or superseded.
+            other=cfg["allowlist"] if reject else log["rejected"]
+            other.append({"type":"DOMAIN","value":"safe.test.net","reason":"test"})
+            conflict=row("+.test.net")
+            with self.assertRaises(issue_decision.DecisionError):
+                issue_decision.plan("отклонить" if reject else "разрешить-зону",
+                    "test.net",[review.classify(conflict,[])],1,[conflict],cfg,log,1,20)
+            self.assertEqual(dest,before)
+            self.assertEqual(other[0]["value"],"safe.test.net")
 
     def test_checkbox_batch_and_authorization(self):
         item={"kind":"adlist","pattern":"+.api.example.com","group":"Google","severity":"high"}

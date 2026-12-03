@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Apply one explicit repository-owner decision to a local audit checkout."""
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -39,6 +40,92 @@ def parse_command(body):
     if not command.startswith("/") or command[1:] not in COMMANDS:
         raise DecisionError("Неизвестная команда. Смотри инструкцию в Issue.")
     return command[1:], domain(value)
+
+def checkbox_event(event, repo):
+    owner_id = event.get("repository", {}).get("owner", {}).get("id")
+    issue = event.get("issue", {})
+    old = event.get("changes", {}).get("body", {}).get("from")
+    body = issue.get("body")
+    off, on = "- [ ] " + notify.CONFIRM, "- [x] " + notify.CONFIRM
+    return (event.get("action") == "edited"
+            and event.get("repository", {}).get("full_name") == repo
+            and owner_id is not None and event.get("sender", {}).get("id") == owner_id
+            and issue.get("user", {}).get("id") == BOT_ID
+            and issue.get("state") == "open" and "pull_request" not in issue
+            and isinstance(issue.get("number"), int)
+            and isinstance(old, str) and isinstance(body, str)
+            and old.splitlines().count(off) == 1
+            and body.splitlines().count(on) == 1
+            and old.replace(off, on, 1) == body)
+
+def checklist_choices(body, items):
+    """Match the generated UI exactly; only checkbox states may change."""
+    start = body.find(notify.CHECKLIST_HEADER + "\n")
+    if start < 0:
+        raise DecisionError("В Issue нет списка выбора.")
+    section = body[start:].split("\n\n@BrainFix — требуется проверка.", 1)[0]
+    canonical = notify.checklist(items)
+    actual = section.splitlines()
+    expected = canonical.splitlines()
+    if len(actual) != len(expected):
+        raise DecisionError("Список выбора изменён. Никаких решений не принято.")
+    states = []
+    for line, template in zip(actual, expected):
+        if template.startswith("- [ ] "):
+            if line not in (template, template.replace("- [ ] ", "- [x] ", 1)):
+                raise DecisionError("Строка выбора изменена.")
+            states.append(line.startswith("- [x] "))
+        elif line != template:
+            raise DecisionError("Список выбора изменён.")
+    if not states or not states[-1]:
+        raise DecisionError("Не отмечено подтверждение.")
+    selected = []
+    offset = 0
+    for item in items:
+        if item["kind"] != "adlist":
+            continue
+        flags = states[offset:offset+3]
+        offset += 3
+        if sum(flags) > 1:
+            raise DecisionError("Выбери только одно действие для " + item["pattern"])
+        if any(flags):
+            selected.append((notify.CHOICES[flags.index(True)][0], item))
+    if not selected:
+        raise DecisionError("Не выбрано ни одного решения.")
+    return selected
+
+def all_resolved(items, count, cfg, log):
+    return count == len(items) and all(
+        i["kind"] == "adlist" and (
+            review.covered(parse_domain(i["pattern"]), cfg["allowlist"]) or
+            review.covered(parse_domain(i["pattern"]), log["rejected"]))
+        for i in items)
+
+def plan_checklist(selected, items, count, rows, cfg, log, number, run_id):
+    results = []
+    for command, item in selected:
+        name = domain(parse_domain(item["pattern"])[0])
+        result = plan(command,name,[item],1,rows,cfg,log,number,run_id)
+        if not result["already"]:
+            destination = log["rejected"] if command == "отклонить" else cfg["allowlist"]
+            destination[-1]["reason"] = f"Решение владельца: Issue #{number}, запуск {run_id} (флажки)."
+        results.append(result)
+    return {"issue":number,"run":run_id,"results":results,
+            "close":all_resolved(items,count,cfg,log)}
+
+def reset_checklist(event, repo, clear_choices=False):
+    """Do not overwrite a newer issue body."""
+    number = event["issue"]["number"]
+    original = event["issue"]["body"]
+    live = api(f"repos/{repo}/issues/{number}")
+    if live.get("state") != "open" or live.get("body") != original:
+        return False
+    if clear_choices:
+        updated = re.sub(r"(?m)^- \\[x\\] ", "- [ ] ", original)
+    else:
+        updated = original.replace("- [x] " + notify.CONFIRM, "- [ ] " + notify.CONFIRM, 1)
+    api("-X","PATCH",f"repos/{repo}/issues/{number}","-f","body="+updated)
+    return True
 
 def trusted_event(event, repo):
     """Use GitHub-supplied immutable account IDs, never author display text."""
@@ -119,6 +206,8 @@ def write_json(path, value):
     path.write_text(json.dumps(value,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 def prepare(event, repo, output):
+    if checkbox_event(event, repo):
+        return prepare_checklist(event, repo, output)
     if not trusted_event(event, repo):
         raise SystemExit("Untrusted issue comment; no decision applied.")
     number, comment_id = event["issue"]["number"], event["comment"]["id"]
@@ -150,7 +239,63 @@ def prepare(event, repo, output):
         f.write("accepted=true\n")
     print("Explicit owner decision staged locally; publication requires successful audit.")
 
+def prepare_checklist(event, repo, output):
+    number = event["issue"]["number"]
+    run_id = os.environ["GITHUB_RUN_ID"]
+    try:
+        issue = api(f"repos/{repo}/issues/{number}")
+        if issue.get("state") != "open" or issue.get("body") != event["issue"]["body"] or issue.get("title") != event["issue"]["title"]:
+            raise DecisionError("Issue изменился после подтверждения. Сними подтверждение и выбери его снова.")
+        items,count = issue_rows(issue)
+        selected = checklist_choices(issue["body"],items)
+        cfg = json.loads((ROOT/"config.json").read_text(encoding="utf-8"))
+        log = json.loads((ROOT/"decisions.json").read_text(encoding="utf-8"))
+        review.validate_decisions(cfg, log)
+        result = plan_checklist(selected,items,count,review.rows(ROOT/"state","domain-overlaps.tsv"),cfg,log,number,run_id)
+        result["body_sha"] = hashlib.sha256(issue["body"].encode()).hexdigest()
+    except DecisionError as exc:
+        reset_checklist(event,repo)
+        post(repo,number,f"Выбор не принят: {exc} Никаких изменений не опубликовано.")
+        raise SystemExit(str(exc))
+    # The entire batch must validate before writing either decision file.
+    if any(not i["already"] and i["command"] != "отклонить" for i in result["results"]):
+        write_json(ROOT/"config.json",cfg)
+    if any(not i["already"] and i["command"] == "отклонить" for i in result["results"]):
+        write_json(ROOT/"decisions.json",log)
+    output.mkdir(parents=True,exist_ok=False)
+    write_json(output/"result.json",result)
+    with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as f:
+        f.write("accepted=true\n")
+
+def finish_checklist(event,repo,status,output):
+    number = event["issue"]["number"]
+    run_id = os.environ["GITHUB_RUN_ID"]
+    run = f"https://github.com/{repo}/actions/runs/{run_id}"
+    if status != "success":
+        reset_checklist(event,repo)
+        post(repo,number,f"Публикация решений не подтверждена. [Проверить запуск]({run}). Повтори подтверждение после проверки.")
+        return
+    result = json.loads((output/"result.json").read_text(encoding="utf-8"))
+    if (result["issue"] != number or result["run"] != run_id or
+        result["body_sha"] != hashlib.sha256(event["issue"]["body"].encode()).hexdigest()):
+        raise ValueError("Decision artifact does not match the event")
+    lines = ["**Решения опубликованы:**", ""]
+    for item in result["results"]:
+        scope = "домен и поддомены" if item["type"] == "DOMAIN-SUFFIX" else "точный домен"
+        action = "Блокировка оставлена" if item["command"] == "отклонить" else "Исключение разрешено"
+        lines.append(f"- `{item['domain']}` ({scope}): {action}.")
+    lines += ["",f"[Аудит и публикация]({run}).",
+              "Все конфликты рассмотрены." if result["close"] else "Остались нерассмотренные или частично разрешённые конфликты."]
+    reset = reset_checklist(event,repo,clear_choices=True)
+    if not reset:
+        lines.append("Описание изменилось во время проверки; флажки не сброшены. Сними подтверждение вручную.")
+    post(repo,number,"\n".join(lines))
+    if result["close"] and reset:
+        subprocess.run(["gh","issue","close",str(number),"--repo",repo],check=True)
+
 def finish(event, repo, status, output):
+    if checkbox_event(event,repo):
+        return finish_checklist(event,repo,status,output)
     if not trusted_event(event,repo):
         raise SystemExit("Untrusted event")
     number = event["issue"]["number"]

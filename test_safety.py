@@ -207,7 +207,7 @@ class Safety(unittest.TestCase):
         title,body=notify.compose([item],"https://example.invalid")
         issue={"title":title,"body":body,"user":{"id":issue_decision.BOT_ID}}
         items,count=issue_decision.issue_rows(issue)
-        self.assertIn("/разрешить-зону",body)
+        self.assertIn(notify.CHECKLIST_HEADER,body)
         self.assertEqual(items[0]["pattern"],"+.logs.example.com")
         cfg={"allowlist":[]}; log={"rejected":[]}
         def decide(cmd,name):
@@ -232,6 +232,36 @@ class Safety(unittest.TestCase):
         self.assertFalse(issue_decision.plan("отклонить","logs.example.com",items+[routing],2,[r],cfg,log,1,20)["close"])
         with self.assertRaises(issue_decision.DecisionError):
             issue_decision.issue_rows({**issue,"body":body.replace("logs.example.com","other.example.com")})
+
+    def test_checkbox_batch_and_authorization(self):
+        item={"kind":"adlist","pattern":"+.api.example.com","group":"Google","severity":"high"}
+        other={**item,"pattern":"+.login.example.com"}
+        title,body=notify.compose([item,other],"https://example.invalid")
+        body=body.replace("- [ ] Разрешить домен и поддомены","- [x] Разрешить домен и поддомены",1)
+        pos=body.rfind("- [ ] Оставить блокировку")
+        body=body[:pos]+body[pos:].replace("- [ ] Оставить блокировку","- [x] Оставить блокировку",1)
+        confirmed=body.replace("- [ ] "+notify.CONFIRM,"- [x] "+notify.CONFIRM)
+        issue={"title":title,"body":confirmed,"number":1,"state":"open","user":{"id":issue_decision.BOT_ID}}
+        event={"action":"edited","repository":{"full_name":"a/b","owner":{"id":10}},
+               "issue":issue,"sender":{"id":10},"changes":{"body":{"from":body}}}
+        self.assertTrue(issue_decision.checkbox_event(event,"a/b"))
+        self.assertFalse(issue_decision.checkbox_event({**event,"sender":{"id":11}},"a/b"))
+        self.assertFalse(issue_decision.checkbox_event({**event,"changes":{"body":{"from":confirmed}}},"a/b"))
+        items,count=issue_decision.issue_rows(issue)
+        selected=issue_decision.checklist_choices(confirmed,items)
+        self.assertEqual([cmd for cmd,_ in selected],["разрешить-зону","отклонить"])
+        for bad in (body,confirmed.replace("- [ ] Разрешить точный домен","- [x] Разрешить точный домен",1),
+                    confirmed.replace("Разрешить точный домен","Изменённая команда",1)):
+            with self.assertRaises(issue_decision.DecisionError):
+                issue_decision.checklist_choices(bad,items)
+        rows=[{"earlier_source":"adlist@domain","earlier_group":"REJECT","later_source":"google@domain",
+               "later_group":"Google","earlier_rule":i["pattern"],"later_rule":i["pattern"],
+               "status":"review-adlist"} for i in items]
+        cfg={"allowlist":[]}; log={"rejected":[]}
+        result=issue_decision.plan_checklist(selected,items,count,rows,cfg,log,1,"42")
+        self.assertTrue(result["close"])
+        self.assertEqual(cfg["allowlist"][0]["value"],"api.example.com")
+        self.assertEqual(log["rejected"][0]["value"],"login.example.com")
 
     def test_full_exception_after_partial(self):
         allow=[{"type":"DOMAIN","value":"logs.example.com"},

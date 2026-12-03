@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   issue_comment:
     types: [created]
+  issues:
+    types: [edited]
   schedule:
     - cron: '23 */6 * * *'
   push:
@@ -22,11 +24,11 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: ${{ github.event_name != 'issue_comment' && 'mihomo-rule-audit' || (github.event.issue.pull_request == null && github.event.issue.state == 'open' && github.event.issue.user.id == 41898282 && github.event.comment.user.id == github.event.repository.owner.id && github.event.sender.id == github.event.repository.owner.id && startsWith(github.event.comment.body, '/') && 'mihomo-rule-audit' || format('ignored-comment-{0}', github.run_id)) }}
+  group: ${{ ((github.event_name != 'issue_comment' && github.event_name != 'issues') || (github.event.issue.pull_request == null && github.event.issue.state == 'open' && github.event.issue.user.id == 41898282 && github.event.sender.id == github.event.repository.owner.id && ((github.event_name == 'issue_comment' && github.event.comment.user.id == github.event.repository.owner.id && startsWith(github.event.comment.body, '/')) || (github.event_name == 'issues' && contains(github.event.changes.body.from, '- [ ] Применить выбранные решения') && contains(github.event.issue.body, '- [x] Применить выбранные решения'))))) && 'mihomo-rule-audit' || format('ignored-decision-{0}', github.run_id) }}
   cancel-in-progress: false
 jobs:
   audit:
-    if: ${{ github.event_name != 'issue_comment' || (github.event.issue.pull_request == null && github.event.issue.state == 'open' && github.event.issue.user.id == 41898282 && github.event.comment.user.id == github.event.repository.owner.id && github.event.sender.id == github.event.repository.owner.id && startsWith(github.event.comment.body, '/')) }}
+    if: ${{ (github.event_name != 'issue_comment' && github.event_name != 'issues') || (github.event.issue.pull_request == null && github.event.issue.state == 'open' && github.event.issue.user.id == 41898282 && github.event.sender.id == github.event.repository.owner.id && ((github.event_name == 'issue_comment' && github.event.comment.user.id == github.event.repository.owner.id && startsWith(github.event.comment.body, '/')) || (github.event_name == 'issues' && contains(github.event.changes.body.from, '- [ ] Применить выбранные решения') && contains(github.event.issue.body, '- [x] Применить выбранные решения')))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
@@ -39,12 +41,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.event_name == 'issue_comment' && 'main' || github.sha }}
+          ref: ${{ (github.event_name == 'issue_comment' || github.event_name == 'issues') && 'main' || github.sha }}
       - name: Record audited base commit
         id: base
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Stage explicit owner decision
-        if: github.event_name == 'issue_comment'
+        if: github.event_name == 'issue_comment' || github.event_name == 'issues'
         id: decision
         env:
           GH_TOKEN: ${{ github.token }}
@@ -88,7 +90,7 @@ jobs:
       - name: Validate MRS providers for publication
         run: python3 prepare_publish.py --mihomo ./mihomo --output audit-output
       - name: Stage validated decision files
-        if: github.event_name == 'issue_comment'
+        if: github.event_name == 'issue_comment' || github.event_name == 'issues'
         run: |
           set -euo pipefail
           mkdir audit-output/decision
@@ -165,7 +167,7 @@ jobs:
           test -s validated/review-policy-version
           cp validated/manifest.json validated/domain-overlaps.tsv validated/ip-overlaps.tsv validated/review-policy-version state/
           git add -A published/ state/
-          if [ "$GITHUB_EVENT_NAME" = "issue_comment" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "issue_comment" ] || [ "$GITHUB_EVENT_NAME" = "issues" ]; then
             (cd validated/decision && sha256sum --check SHA256SUMS)
             cp validated/decision/config.json validated/decision/decisions.json .
             git add config.json decisions.json
@@ -181,7 +183,7 @@ jobs:
 
   report-decision:
     needs: [audit, notify, publish]
-    if: ${{ always() && github.event_name == 'issue_comment' && needs.audit.outputs.decision_accepted == 'true' }}
+    if: ${{ always() && (github.event_name == 'issue_comment' || github.event_name == 'issues') && needs.audit.outputs.decision_accepted == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

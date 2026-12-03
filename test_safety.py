@@ -270,6 +270,36 @@ class Safety(unittest.TestCase):
             api.assert_called_once()
 
 
+    def test_checklist_progress_and_partial_scope(self):
+        items=[{"kind":"adlist","pattern":"+.api.example.com","group":"Google","severity":"high"},
+               {"kind":"adlist","pattern":"+.login.example.com","group":"Google","severity":"high"},
+               {"kind":"adlist","pattern":"+.other.example.com","group":"Google","severity":"high"}]
+        cfg={"allowlist":[{"type":"DOMAIN","value":"api.example.com"}]}
+        log={"rejected":[{"type":"DOMAIN-SUFFIX","value":"login.example.com"}]}
+        states=notify.decision_states(items,cfg,log)
+        self.assertEqual(states,["partial-exact","rejected","pending"])
+        title,body=notify.compose(items,"https://example.invalid",cfg,log)
+        self.assertIn("Рассмотрено: 1 из 3 · Осталось: 2",body)
+        self.assertEqual(body.count("- [ ] Разрешить точный домен"),1)
+        self.assertEqual(body.count("- [ ] Оставить блокировку"),1)
+        confirmed=body.replace("- [ ] Разрешить домен и поддомены","- [x] Разрешить домен и поддомены",1)
+        confirmed=confirmed.replace("- [ ] "+notify.CONFIRM,"- [x] "+notify.CONFIRM)
+        self.assertEqual(issue_decision.checklist_choices(confirmed,items,cfg,log,3),
+                         [("разрешить-зону",items[0])])
+        cfg["allowlist"].append({"type":"DOMAIN-SUFFIX","value":"api.example.com"})
+        updated=notify.checklist(items,notify.decision_states(items,cfg,log),3)
+        self.assertIn("Рассмотрено: 2 из 3",updated)
+        self.assertIn("✅ Разрешён домен и поддомены",updated)
+        event={"issue":{"number":1,"body":confirmed}}
+        with patch("issue_decision.api",side_effect=[{"state":"open","body":confirmed},{}]) as api:
+            self.assertTrue(issue_decision.reset_checklist(event,"a/b",replacement=updated))
+            sent=api.call_args.args[-1]
+            self.assertIn("Рассмотрено: 2 из 3",sent)
+            self.assertNotIn("- [x] ",sent)
+        legacy=notify.legacy_checklist(items).replace("- [ ] Разрешить домен и поддомены","- [x] Разрешить домен и поддомены",1)
+        legacy=legacy.replace("- [ ] "+notify.CONFIRM,"- [x] "+notify.CONFIRM)
+        self.assertEqual(issue_decision.checklist_choices(legacy,items)[0][0],"разрешить-зону")
+
     def test_full_exception_after_partial(self):
         allow=[{"type":"DOMAIN","value":"logs.example.com"},
                {"type":"DOMAIN-SUFFIX","value":"example.com"}]

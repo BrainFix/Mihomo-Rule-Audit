@@ -58,14 +58,22 @@ def checkbox_event(event, repo):
             and body.splitlines().count(on) == 1
             and old.replace(off, on, 1) == body)
 
-def checklist_choices(body, items):
+def checklist_choices(body, items, cfg=None, log=None, count=None):
     """Match the generated UI exactly; only checkbox states may change."""
     start = body.find(notify.CHECKLIST_HEADER + "\n")
     if start < 0:
         raise DecisionError("В Issue нет списка выбора.")
     section = body[start:].split("\n\n@BrainFix — требуется проверка.", 1)[0]
-    canonical = notify.checklist(items)
+    states_now = notify.decision_states(items,cfg,log) if cfg is not None and log is not None else [
+        "pending" if i["kind"] == "adlist" else "routing" for i in items]
     actual = section.splitlines()
+    # Existing Issues remain usable; their first publication upgrades the UI.
+    if section.startswith(notify.CHECKLIST_HEADER + "\n\n**Рассмотрено:"):
+        canonical = notify.checklist(items,states_now,count)
+        option_sets = [notify.options(s) for s in states_now]
+    else:
+        canonical = notify.legacy_checklist(items)
+        option_sets = [notify.CHOICES if i["kind"] == "adlist" else () for i in items]
     expected = canonical.splitlines()
     if len(actual) != len(expected):
         raise DecisionError("Список выбора изменён. Никаких решений не принято.")
@@ -81,15 +89,13 @@ def checklist_choices(body, items):
         raise DecisionError("Не отмечено подтверждение.")
     selected = []
     offset = 0
-    for item in items:
-        if item["kind"] != "adlist":
-            continue
-        flags = states[offset:offset+3]
-        offset += 3
+    for item, options in zip(items, option_sets):
+        flags = states[offset:offset+len(options)]
+        offset += len(options)
         if sum(flags) > 1:
             raise DecisionError("Выбери только одно действие для " + item["pattern"])
         if any(flags):
-            selected.append((notify.CHOICES[flags.index(True)][0], item))
+            selected.append((options[flags.index(True)][0], item))
     if not selected:
         raise DecisionError("Не выбрано ни одного решения.")
     return selected
@@ -111,16 +117,23 @@ def plan_checklist(selected, items, count, rows, cfg, log, number, run_id):
             destination[-1]["reason"] = f"Решение владельца: Issue #{number}, запуск {run_id} (флажки)."
         results.append(result)
     return {"issue":number,"run":run_id,"results":results,
-            "close":all_resolved(items,count,cfg,log)}
+            "close":all_resolved(items,count,cfg,log),
+            "checklist":notify.checklist(items,notify.decision_states(items,cfg,log),count)}
 
-def reset_checklist(event, repo, clear_choices=False):
+def reset_checklist(event, repo, clear_choices=False, replacement=None):
     """Do not overwrite a newer issue body."""
     number = event["issue"]["number"]
     original = event["issue"]["body"]
     live = api(f"repos/{repo}/issues/{number}")
     if live.get("state") != "open" or live.get("body") != original:
         return False
-    if clear_choices:
+    if replacement is not None:
+        start = original.find(notify.CHECKLIST_HEADER + "\n")
+        end = original.find("\n\n@BrainFix — требуется проверка.",start)
+        if start < 0 or end < 0:
+            return False
+        updated = original[:start] + replacement + original[end:]
+    elif clear_choices:
         updated = "\n".join(line.replace("- [x] ", "- [ ] ", 1) if line.startswith("- [x] ") else line
                             for line in original.split("\n"))
     else:
@@ -248,10 +261,18 @@ def prepare_checklist(event, repo, output):
         if issue.get("state") != "open" or issue.get("body") != event["issue"]["body"] or issue.get("title") != event["issue"]["title"]:
             raise DecisionError("Issue изменился после подтверждения. Сними подтверждение и выбери его снова.")
         items,count = issue_rows(issue)
-        selected = checklist_choices(issue["body"],items)
         cfg = json.loads((ROOT/"config.json").read_text(encoding="utf-8"))
         log = json.loads((ROOT/"decisions.json").read_text(encoding="utf-8"))
         review.validate_decisions(cfg, log)
+        try:
+            selected = checklist_choices(issue["body"],items,cfg,log,count)
+        except DecisionError as exc:
+            # If another issue or a command changed the published decisions, refresh
+            # this stale UI from the persisted lists, without applying any selection.
+            current_section = notify.checklist(items,notify.decision_states(items,cfg,log),count)
+            if "**Рассмотрено:" in issue["body"] and str(exc) in {"Список выбора изменён. Никаких решений не принято.","Список выбора изменён.","Строка выбора изменена."}:
+                reset_checklist(event,repo,replacement=current_section)
+            raise
         result = plan_checklist(selected,items,count,review.rows(ROOT/"state","domain-overlaps.tsv"),cfg,log,number,run_id)
         result["body_sha"] = hashlib.sha256(issue["body"].encode()).hexdigest()
     except DecisionError as exc:
@@ -287,9 +308,9 @@ def finish_checklist(event,repo,status,output):
         lines.append(f"- `{item['domain']}` ({scope}): {action}.")
     lines += ["",f"[Аудит и публикация]({run}).",
               "Все конфликты рассмотрены." if result["close"] else "Остались нерассмотренные или частично разрешённые конфликты."]
-    reset = reset_checklist(event,repo,clear_choices=True)
+    reset = reset_checklist(event,repo,clear_choices=True,replacement=result["checklist"])
     if not reset:
-        lines.append("Описание изменилось во время проверки; флажки не сброшены. Сними подтверждение вручную.")
+        lines.append("Описание изменилось во время проверки; статусы не обновлены. Сними подтверждение вручную; при необходимости требуется обновление Issue.")
     post(repo,number,"\n".join(lines))
     if result["close"] and reset:
         subprocess.run(["gh","issue","close",str(number),"--repo",repo],check=True)

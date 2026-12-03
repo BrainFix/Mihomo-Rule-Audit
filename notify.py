@@ -17,7 +17,7 @@ CHOICES = (
     ("отклонить", "Оставить блокировку"),
 )
 
-def checklist(items):
+def legacy_checklist(items):
     lines = [CHECKLIST_HEADER, "",
              "Отметь одно действие для каждого нужного адреса. Остальные можно оставить без выбора.",
              "Точное исключение не снимает блокировку поддоменов. Отклонение сохраняет блокировку в объёме показанного правила (+. означает домен и поддомены).",
@@ -33,13 +33,87 @@ def checklist(items):
               "Маршрутизационные конфликты и скрытые строки требуют отдельной проверки."]
     return "\n".join(lines)
 
+def decision_states(items, cfg, log):
+    from audit import parse_domain, intersection
+    from review import covered
+    allowed, rejected = cfg["allowlist"], log["rejected"]
+    def overlaps(pattern, entries):
+        return any(intersection(pattern, (i["value"].lower(), i["type"] == "DOMAIN-SUFFIX"))
+                   for i in entries)
+    result = []
+    for item in items:
+        if item["kind"] != "adlist":
+            result.append("routing")
+            continue
+        pattern = parse_domain(item["pattern"])
+        if covered(pattern, allowed):
+            zone = any(i["type"] == "DOMAIN-SUFFIX" and
+                       intersection(pattern, (i["value"].lower(), True)) == pattern for i in allowed)
+            state = "allowed-zone" if zone else "allowed-exact"
+        elif covered(pattern, rejected):
+            state = "rejected"
+        elif covered((pattern[0], False), allowed):
+            state = "partial-exact"
+        elif overlaps(pattern, allowed):
+            state = "partial"
+        elif overlaps(pattern, rejected):
+            state = "partial-rejected"
+        else:
+            state = "pending"
+        result.append(state)
+    return result
+
+RESOLVED = {"allowed-zone", "allowed-exact", "rejected"}
+STATUS = {
+    "allowed-zone": "✅ Разрешён домен и поддомены",
+    "allowed-exact": "✅ Разрешён точный домен",
+    "rejected": "🚫 Блокировка сохранена",
+    "partial-exact": "🟡 Точный домен разрешён, поддомены — без полного исключения",
+    "partial": "🟡 Частичное исключение; конфликт зоны не закрыт",
+    "partial-rejected": "🟡 Частичное отклонение; конфликт зоны не закрыт",
+    "routing": "⚠️ Конфликт маршрутизации — отдельная проверка",
+    "pending": "⏳ Ожидает решения",
+}
+
+def options(state):
+    if state in RESOLVED or state == "routing":
+        return ()
+    if state == "partial-exact":
+        return (CHOICES[1],)
+    if state == "partial":
+        return CHOICES[:2]
+    if state == "partial-rejected":
+        return (CHOICES[2],)
+    return CHOICES
+
+def checklist(items, states=None, count=None):
+    if states is None:
+        states = ["pending" if i["kind"] == "adlist" else "routing" for i in items]
+    count = len(items) if count is None else count
+    resolved = sum(s in RESOLVED for s in states)
+    lines = [CHECKLIST_HEADER, "",
+             f"**Рассмотрено: {resolved} из {count} · Осталось: {count-resolved}**",
+             "", "Отметь одно действие для каждого нужного адреса. Остальные можно оставить без выбора.",
+             "Точное исключение не снимает блокировку поддоменов. Отклонение сохраняет блокировку в объёме показанного правила (+. означает домен и поддомены).",
+             "После выбора отметь подтверждение внизу. Пока проверка выполняется, не меняй флажки.", ""]
+    for i, (item, state) in enumerate(zip(items, states), 1):
+        lines += [f"**{i}. `{item['pattern']}` — {item['group']} ({item['severity']})**", "", STATUS[state]]
+        if options(state):
+            lines += [""] + ["- [ ] " + label for _, label in options(state)]
+        lines += [""]
+    if any(options(state) for state in states):
+        lines += ["- [ ] " + CONFIRM, "",
+                  "Решения применяются только после подтверждения владельцем и успешного аудита. После обработки статусы обновляются; результат публикуется в комментарии."]
+    lines += ["", "Маршрутизационные конфликты и скрытые строки требуют отдельной проверки."]
+    return "\n".join(lines)
+
 NOTIFICATION_EPOCH = "reset-2026-12-03"
 
 def batch_id(alerts):
     keys = sorted((i["kind"],i["pattern"],i["group"],i["severity"]) for i in alerts)
     return hashlib.sha256(json.dumps([NOTIFICATION_EPOCH, keys],ensure_ascii=False).encode()).hexdigest()[:16]
 
-def compose(alerts, url):
+def compose(alerts, url, cfg=None, log=None):
     title = f"[Audit] Новые потенциальные конфликты: {len(alerts)} [{batch_id(alerts)}]"
     lines = ["Обнаружены новые потенциальные конфликты. Это эвристическая оценка, а не доказанная неисправность.",
              "",f"Всего: {len(alerts)}. [Отчёт запуска]({url}).", "",
@@ -51,7 +125,7 @@ def compose(alerts, url):
     if len(alerts)>50:
         lines += ["", "Остальные кандидаты — в review.json артефакта Actions."]
     lines += ["", "Никакие новые исключения автоматически не добавлены. Решение фиксируется в config.json (разрешено) или decisions.json (отклонено).",
-              "", checklist(alerts[:50]), "", "@BrainFix — требуется проверка."]
+              "", checklist(alerts[:50], decision_states(alerts[:50], cfg, log) if cfg is not None and log is not None else None, len(alerts)), "", "@BrainFix — требуется проверка."]
     return title,"\n".join(lines)
 
 def run(path, dry_run=False):
@@ -61,7 +135,10 @@ def run(path, dry_run=False):
         return
     repo=os.environ.get("GITHUB_REPOSITORY","BrainFix/Mihomo-Rule-Audit")
     url=f"https://github.com/{repo}/actions/runs/{os.environ.get('GITHUB_RUN_ID','test')}"
-    title,body=compose(alerts,url)
+    root = Path(__file__).resolve().parent
+    cfg = json.loads((root/"config.json").read_text(encoding="utf-8"))
+    log = json.loads((root/"decisions.json").read_text(encoding="utf-8"))
+    title,body=compose(alerts,url,cfg,log)
     if dry_run:
         print(title+"\n"+body)
         return

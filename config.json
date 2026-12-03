@@ -396,26 +396,6 @@
       "type": "DOMAIN-SUFFIX",
       "value": "sider.ai",
       "reason": "Доменная зона сервиса Sider AI."
-    },
-    {
-      "type": "DOMAIN",
-      "value": "tv-static.scdn.co",
-      "reason": "Статические ресурсы интерфейса Spotify TV."
-    },
-    {
-      "type": "DOMAIN-SUFFIX",
-      "value": "homeconnectegw.com",
-      "reason": "Решение владельца: Issue #1, комментарий 7362577099."
-    },
-    {
-      "type": "DOMAIN-SUFFIX",
-      "value": "frontier.musical.ly",
-      "reason": "Решение владельца по Issue #2. Вероятный служебный канал TikTok; назначение полностью не подтверждено."
-    },
-    {
-      "type": "DOMAIN-SUFFIX",
-      "value": "tnc-boot.tiktokv.com",
-      "reason": "Решение владельца по Issue #2. Получение сетевой конфигурации TikTok при запуске."
     }
   ],
   "notes": [

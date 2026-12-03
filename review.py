@@ -129,6 +129,9 @@ def run(current, previous):
     prior = collect(previous, rejected) if previous and (previous / "domain-overlaps.tsv").is_file() else all_items
     marker = previous / POLICY_MARKER if previous else None
     previous_policy = marker.read_text(encoding="utf-8").strip() if marker and marker.is_file() else ""
+    # Explicit reset retains the safety snapshot but reconsiders every current candidate.
+    if previous_policy == "reset-notifications":
+        prior = {}
     # BrainFix review was introduced before policy 3; policy 4 does not
     # change its classification or reopen historical candidates.
     migrating_personal = previous_policy not in {"3", REVIEW_POLICY_VERSION}

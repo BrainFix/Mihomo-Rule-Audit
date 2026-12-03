@@ -167,6 +167,15 @@ class Safety(unittest.TestCase):
                 review.run(current,old)
                 self.assertEqual([i["pattern"] for i in json.loads(
                     (current/"review.json").read_text())["alerts"]],["+.api.new.example.com"])
+                # Explicit reset reports old significant candidates once.
+                (old/review.POLICY_MARKER).write_text("reset-notifications\n")
+                review.run(current,old)
+                self.assertEqual({i["pattern"] for i in json.loads(
+                    (current/"review.json").read_text())["alerts"]},
+                    {"+.tnc-boot.tiktokv.com","+.api.historical.example.com","+.api.new.example.com"})
+                (current/review.POLICY_MARKER).write_text(review.REVIEW_POLICY_VERSION+"\n")
+                review.run(current,current)
+                self.assertEqual(json.loads((current/"review.json").read_text())["alerts"],[])
             # Collect must preserve maximum risk, independent of input order.
             hi={"kind":"adlist","pattern":"+.example.com","group":"Google","severity":"high"}
             lo={**hi,"severity":"medium"}
@@ -244,6 +253,12 @@ class Safety(unittest.TestCase):
             with patch("notify.subprocess.check_output",return_value=json.dumps([[{"title":"[Audit] ["+notify.batch_id([i])+"]"}]])), patch("notify.subprocess.run") as run:
                 notify.run(path)
                 run.assert_not_called()
+            legacy_keys = [(i["kind"], i["pattern"], i["group"], i["severity"])]
+            legacy_id = notify.hashlib.sha256(json.dumps(legacy_keys,ensure_ascii=False).encode()).hexdigest()[:16]
+            self.assertNotEqual(legacy_id,notify.batch_id([i]))
+            with patch("notify.subprocess.check_output",return_value=json.dumps([[{"title":"[Audit] ["+legacy_id+"]"}]])), patch("notify.subprocess.run") as run:
+                notify.run(path)
+                run.assert_called_once()
             with patch("notify.subprocess.check_output",return_value="[[]]"),patch("notify.subprocess.run") as run:
                 notify.run(path)
                 run.assert_called_once()

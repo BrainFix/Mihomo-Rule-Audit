@@ -101,6 +101,64 @@ class Safety(unittest.TestCase):
                 review.run(current,old)
                 self.assertEqual([i["pattern"] for i in json.loads((current/"review.json").read_text())["alerts"]],["+.metrics.example.com"])
 
+    def test_simplified_ranking(self):
+        def rank(name, group="Google", later=None):
+            rule = "+." + name
+            row = {"earlier_source":"adlist@domain","earlier_group":"REJECT",
+                   "later_source":"google@domain","later_group":group,
+                   "earlier_rule":rule,"later_rule":later or rule,"status":"review-adlist"}
+            return review.classify(row,[])["severity"]
+        for name in ("api.example.run.app","adsense.com","google-analytics.com",
+                     "firebaseapp.com","log16.example.com","analytics16-normal.example.com"):
+            self.assertEqual(rank(name),"low",name)
+        self.assertEqual(rank("login.example.com"),"high")
+        self.assertEqual(rank("api.example.com"),"high")
+        self.assertEqual(rank("notrun.app"),"medium")
+        self.assertEqual(rank("unknown.example.com"),"medium")
+        self.assertEqual(rank("tnc16-normal-ie.tiktokv.eu","TikTok"),"high")
+        self.assertEqual(rank("tnc-boot.tiktokv.com","TikTok"),"high")
+        self.assertEqual(rank("tnc-boot.example.com","TikTok"),"medium")
+        self.assertEqual(rank("androidtvchannels-pa.googleapis.com"),"high")
+        # A mere coincident suffix does not make an ambiguous address functional.
+        self.assertEqual(rank("unknown.example.com"),"medium")
+
+    def test_simplified_notifications_and_migration(self):
+        def row(name, group="Google", source="google@domain"):
+            return {"earlier_source":"adlist@domain","earlier_group":"REJECT",
+                    "later_source":source,"later_group":group,"earlier_rule":"+."+name,
+                    "later_rule":"+."+name,"status":"review-adlist"}
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d); old=root/"old"; current=root/"current"
+            old.mkdir(); current.mkdir()
+            (root/"config.json").write_text(json.dumps({"allowlist":[]}))
+            (root/"decisions.json").write_text(json.dumps({"rejected":[]}))
+            historical=[row("tnc-boot.tiktokv.com","TikTok","tiktok@domain"),
+                        row("api.historical.example.com"), row("unknown.example.com")]
+            added=[row("api.new.example.com"),row("new.example.com"),
+                   row("log16.new.example.com"),row("api.new.run.app")]
+            def write(folder, data):
+                with (folder/"domain-overlaps.tsv").open("w",encoding="utf-8",newline="") as f:
+                    writer=csv.DictWriter(f,fieldnames=list(data[0]),delimiter="\t")
+                    writer.writeheader(); writer.writerows(data)
+                (folder/"ip-overlaps.tsv").write_text("a\tb\n")
+            write(old,historical); write(current,historical+added)
+            (old/review.POLICY_MARKER).write_text("2\n")
+            with patch("review.ROOT",root):
+                review.run(current,old)
+                result=json.loads((current/"review.json").read_text())
+                self.assertEqual({i["pattern"] for i in result["alerts"]},
+                                 {"+.tnc-boot.tiktokv.com","+.api.new.example.com"})
+                self.assertEqual(len(result["all"]),7)
+                (old/review.POLICY_MARKER).write_text(review.REVIEW_POLICY_VERSION+"\n")
+                review.run(current,old)
+                self.assertEqual([i["pattern"] for i in json.loads(
+                    (current/"review.json").read_text())["alerts"]],["+.api.new.example.com"])
+            # Collect must preserve maximum risk, independent of input order.
+            hi={"kind":"adlist","pattern":"+.example.com","group":"Google","severity":"high"}
+            lo={**hi,"severity":"medium"}
+            with patch("review.rows",side_effect=[[{},{}],[]]), patch("review.classify",side_effect=[hi,lo]):
+                self.assertEqual(review.collect(current,[])[review.key(hi)]["severity"],"high")
+
     def test_issue_commands_and_authorization(self):
         event={"action":"created","repository":{"full_name":"a/b","owner":{"id":10}},
                "issue":{"number":1,"state":"open","user":{"id":issue_decision.BOT_ID}},

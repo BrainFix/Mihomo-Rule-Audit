@@ -3,11 +3,12 @@
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
 from audit import parse_domain, intersection
 
 ROOT = Path(__file__).resolve().parent
-REVIEW_POLICY_VERSION = "2"
+REVIEW_POLICY_VERSION = "3"
 POLICY_MARKER = "review-policy-version"
 INFRA = {"CDN", "Заблок. сервисы"}
 KNOWN = {("AI", "Google"), ("AI", "GitHub"), ("AI", "Meta"), ("AI", "Twitter"),
@@ -18,6 +19,22 @@ NOISY = {"ad", "ads", "advertising", "analytics", "metrics", "metric", "telemetr
 FUNCTIONAL = {"auth", "login", "signin", "account", "accounts", "notification",
               "notifications", "push", "api", "oauth", "oauth2", "payments", "update",
               "updates", "messaging", "fcm", "identity"}
+
+# Small, conservative families; classification never changes filtering.
+HOSTING = {"run.app", "web.app", "firebaseapp.com", "appspot.com",
+           "cloudfunctions.net", "github.io"}
+NOISE_ZONES = {"adsense.com", "google-analytics.com", "facebookads.com",
+               "bzr.openai.com", "bzrcdn.openai.com", "dit.whatsapp.net"}
+# Specific historical candidates from the policy-3 review, not proven failures.
+FOCUS = {"tnc-boot.tiktokv.com", "frontier.musical.ly",
+         "androidtvchannels-pa.googleapis.com", "kaggle.io", "update.fbsbx.com"}
+TIKTOK_ZONES = {"tiktokv.com", "tiktokv.eu", "tiktokv.us", "musical.ly"}
+NOISE_TOKEN = re.compile(r"(?:logs?|rtlog|xlog|applog|logger|analytics|metrics|beacons?|telemetry|adservice)\d*")
+TNC_LABEL = re.compile(r"^tnc(?:\d+|-|$)")
+LEVEL = {"low":0,"medium":1,"high":2}
+
+def within(name, zones):
+    return any(name == zone or name.endswith("." + zone) for zone in zones)
 
 def rows(folder, name):
     with (folder / name).open(encoding="utf-8", newline="") as f:
@@ -41,21 +58,28 @@ def classify(row, rejected):
         name, suffix = effective
         pattern = ("+." if suffix else "") + name
         labels = set(name.split("."))
-        noisy = any(label in NOISY or label.startswith(("beacons", "adservice", "telemetry")) for label in labels)
+        tokens = [token for label in labels for token in label.split("-")]
+        noisy = within(name, NOISE_ZONES) or any(
+            token in NOISY or NOISE_TOKEN.fullmatch(token) for token in tokens)
         functional = any(label in FUNCTIONAL or label.startswith(("notifications-", "auth-", "login-", "api-")) for label in labels)
+        service_functional = name in FOCUS or (
+            b == "TikTok" and within(name, TIKTOK_ZONES) and
+            any(TNC_LABEL.match(label) for label in labels))
         if row.get("later_source") == "brainfix@domain":
             if effective == parse_domain(row["later_rule"]) or functional:
                 severity, reason = "high", "Personal rule fully blocked or possible functional endpoint; not verified"
             else:
                 severity, reason = "medium", "Personal rule partially blocked; telemetry-like names do not lower priority"
-        elif b in INFRA:
-            severity, reason = "low", "Shared infrastructure or generic routing list"
+        elif b in INFRA or within(name, HOSTING):
+            severity, reason = "low", "Shared infrastructure or generic routing list; report only"
+        elif service_functional:
+            severity, reason = "high", "Possible service-specific functional endpoint; not verified"
         elif noisy:
             severity, reason = "low", "Advertising/telemetry-like name; heuristic only"
-        elif functional or (suffix and row["earlier_rule"] == row["later_rule"]):
-            severity, reason = "high", "Possible functional endpoint or whole service zone; not verified"
+        elif functional:
+            severity, reason = "high", "Possible functional endpoint; not verified"
         else:
-            severity, reason = "medium", "Service-specific Adlist overlap; not verified"
+            severity, reason = "medium", "Ambiguous service-specific overlap; diagnose if needed"
         return {"kind":"adlist","pattern":pattern,"group":b,"severity":severity,"reason":reason}
     if a == b or a == "BrainFix" or b in INFRA or (a,b) in KNOWN:
         return None
@@ -82,7 +106,9 @@ def collect(folder, rejected):
         for row in rows(folder, filename):
             item = classify(row, rejected)
             if item:
-                result[key(item)] = item
+                k = key(item)
+                if k not in result or LEVEL[item["severity"]] > LEVEL[result[k]["severity"]]:
+                    result[k] = item
     return result
 
 def validate_decisions(cfg, log):
@@ -104,15 +130,17 @@ def run(current, previous):
     rejected = validate_decisions(cfg, log)
     all_items = collect(current, rejected)
     prior = collect(previous, rejected) if previous and (previous / "domain-overlaps.tsv").is_file() else all_items
-    level = {"low":0,"medium":1,"high":2}
     marker = previous / POLICY_MARKER if previous else None
     migrating = not (marker and marker.is_file() and marker.read_text(encoding="utf-8").strip() == REVIEW_POLICY_VERSION)
-    # Previous raw overlaps are reclassified with the current code. Explicitly
-    # surface existing unresolved personal conflicts once when upgrading policy.
-    new = [v for k,v in all_items.items() if k not in prior or level[v["severity"]] > level[prior[k]["severity"]]
-           or (migrating and v["kind"] == "adlist" and v["group"] == "BrainFix")]
-    ordered = lambda values: sorted(values, key=lambda x:(-level[x["severity"]],key(x)))
-    alerts = ordered(v for v in new if v["severity"] != "low")
+    # Revisit only personal conflicts and a small explicit shortlist once.
+    # Do not flood Issues with all historical candidates.
+    new = [v for k,v in all_items.items() if k not in prior or LEVEL[v["severity"]] > LEVEL[prior[k]["severity"]]
+           or (migrating and v["kind"] == "adlist" and (
+               v["group"] == "BrainFix" or
+               (v["severity"] == "high" and parse_domain(v["pattern"])[0] in FOCUS)))]
+    ordered = lambda values: sorted(values, key=lambda x:(-LEVEL[x["severity"]],key(x)))
+    alerts = ordered(v for v in new if v["severity"] == "high" or
+                     (v["severity"] == "medium" and (v["group"] == "BrainFix" or v["kind"] == "routing")))
     full = ordered(all_items.values())
     (current / "review.json").write_text(json.dumps({"all":full,"new":ordered(new),"alerts":alerts}, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     (current / "review.md").write_text("# Review (heuristics, not confirmed failures)\n\n"+

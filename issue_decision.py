@@ -121,7 +121,8 @@ def reset_checklist(event, repo, clear_choices=False):
     if live.get("state") != "open" or live.get("body") != original:
         return False
     if clear_choices:
-        updated = re.sub(r"(?m)^- \\[x\\] ", "- [ ] ", original)
+        updated = "\n".join(line.replace("- [x] ", "- [ ] ", 1) if line.startswith("- [x] ") else line
+                            for line in original.split("\n"))
     else:
         updated = original.replace("- [x] " + notify.CONFIRM, "- [ ] " + notify.CONFIRM, 1)
     api("-X","PATCH",f"repos/{repo}/issues/{number}","-f","body="+updated)

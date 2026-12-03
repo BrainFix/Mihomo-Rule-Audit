@@ -262,6 +262,13 @@ class Safety(unittest.TestCase):
         self.assertTrue(result["close"])
         self.assertEqual(cfg["allowlist"][0]["value"],"api.example.com")
         self.assertEqual(log["rejected"][0]["value"],"login.example.com")
+        with patch("issue_decision.api",side_effect=[issue,{}]) as api:
+            self.assertTrue(issue_decision.reset_checklist(event,"a/b",clear_choices=True))
+            self.assertNotIn("- [x] ",api.call_args.args[-1])
+        with patch("issue_decision.api",return_value={**issue,"body":"newer"}) as api:
+            self.assertFalse(issue_decision.reset_checklist(event,"a/b",clear_choices=True))
+            api.assert_called_once()
+
 
     def test_full_exception_after_partial(self):
         allow=[{"type":"DOMAIN","value":"logs.example.com"},

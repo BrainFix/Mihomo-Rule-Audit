@@ -340,6 +340,53 @@ class Safety(unittest.TestCase):
         legacy=legacy.replace("- [ ] "+notify.CONFIRM,"- [x] "+notify.CONFIRM)
         self.assertEqual(issue_decision.checklist_choices(legacy,items)[0][0],"разрешить-зону")
 
+    def test_registrable_zone_checkbox_and_scope(self):
+        for name,expected in (
+            ("+.logs.v2.homeconnectegw.com","homeconnectegw.com"),
+            ("api.example.co.uk","example.co.uk"),
+            ("api.example.co.jp","example.co.jp"),
+            ("api.tenant.github.io","tenant.github.io"),
+            ("api.tenant.appspot.com","tenant.appspot.com"),
+            ("example.com",None),("co.uk",None),("github.io",None),
+            ("tenant.github.io",None),("api.example.invalid",None)):
+            self.assertEqual(notify.registrable_parent(name),expected,name)
+        with patch("notify.psl_library",return_value=None):
+            self.assertIsNone(notify.registrable_parent("new.unavailable.example.net"))
+        row={"earlier_source":"adlist@domain","earlier_group":"REJECT",
+             "later_source":"brainfix@domain","later_group":"BrainFix",
+             "earlier_rule":"+.logs.v2.homeconnectegw.com",
+             "later_rule":"+.logs.v2.homeconnectegw.com","status":"review-adlist"}
+        item=review.classify(row,[])
+        cfg={"allowlist":[{"type":"DOMAIN","value":"logs.v2.homeconnectegw.com","reason":"test"}]}
+        log={"rejected":[]}
+        title,body=notify.compose([item],"https://example.invalid",cfg,log)
+        label="- [ ] Разрешить всю зону homeconnectegw.com"
+        self.assertIn(label,body)
+        self.assertNotIn("- [ ] Разрешить всю зону com",body)
+        confirmed=body.replace(label,label.replace("[ ]","[x]")).replace("- [ ] "+notify.CONFIRM,"- [x] "+notify.CONFIRM)
+        selected=issue_decision.checklist_choices(confirmed,[item],cfg,log,1)
+        self.assertEqual(selected,[(notify.ROOT_COMMAND,item)])
+        with self.assertRaises(issue_decision.DecisionError):
+            issue_decision.checklist_choices(confirmed.replace("всю зону homeconnectegw.com","всю зону com"),[item],cfg,log,1)
+        with self.assertRaises(issue_decision.DecisionError):
+            issue_decision.plan(notify.ROOT_COMMAND,"com",[item],1,[row],cfg,log,1,20)
+        with self.assertRaises(issue_decision.DecisionError):
+            issue_decision.plan(notify.ROOT_COMMAND,"homeconnectegw.com",[item],1,[],cfg,log,1,20)
+        with self.assertRaises(issue_decision.DecisionError):
+            issue_decision.parse_command("/разрешить-корень homeconnectegw.com")
+        old=notify.checklist([item],notify.decision_states([item],cfg,log),1,include_roots=False)
+        old=old.replace("- [ ] Разрешить домен и поддомены","- [x] Разрешить домен и поддомены").replace("- [ ] "+notify.CONFIRM,"- [x] "+notify.CONFIRM)
+        self.assertEqual(issue_decision.checklist_choices(old,[item],cfg,log,1),[("разрешить-зону",item)])
+        log["rejected"].append({"type":"DOMAIN","value":"blocked.homeconnectegw.com","reason":"test"})
+        with self.assertRaises(issue_decision.DecisionError):
+            issue_decision.plan_checklist(selected,[item],1,[row],cfg,log,1,"42")
+        self.assertEqual(cfg["allowlist"][0]["value"],"logs.v2.homeconnectegw.com")
+        log["rejected"].clear()
+        result=issue_decision.plan_checklist(selected,[item],1,[row],cfg,log,1,"42")
+        self.assertTrue(result["close"])
+        self.assertEqual([(i["type"],i["value"]) for i in cfg["allowlist"]],
+                         [("DOMAIN-SUFFIX","homeconnectegw.com")])
+
     def test_full_exception_after_partial(self):
         allow=[{"type":"DOMAIN","value":"logs.example.com"},
                {"type":"DOMAIN-SUFFIX","value":"example.com"}]

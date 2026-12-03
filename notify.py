@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Create at most one issue per identical batch of new significant candidates."""
 import argparse
+import ctypes
+import ctypes.util
+from functools import lru_cache
+import re
 import hashlib
 import json
 import os
@@ -75,7 +79,48 @@ STATUS = {
     "pending": "⏳ Ожидает решения",
 }
 
-def options(state):
+ROOT_COMMAND = "разрешить-корень"
+
+@lru_cache(maxsize=1)
+def psl_library():
+    name = ctypes.util.find_library("psl")
+    if not name:
+        return None
+    try:
+        lib = ctypes.CDLL(name)
+        lib.psl_builtin.restype = ctypes.c_void_p
+        lib.psl_registrable_domain.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
+        lib.psl_registrable_domain.restype = ctypes.c_char_p
+        lib.psl_is_public_suffix2.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
+        lib.psl_is_public_suffix2.restype = ctypes.c_int
+        ctx = lib.psl_builtin()
+        return (lib, ctx) if ctx else None
+    except (OSError, AttributeError):
+        return None
+
+@lru_cache(maxsize=8192)
+def registrable_parent(pattern):
+    """Strict registrable ancestor using ICANN + private PSL, never a public suffix."""
+    from audit import parse_domain
+    name, _ = parse_domain(pattern)
+    if not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+", name):
+        return None
+    context = psl_library()
+    if context is None:
+        return None
+    lib, ctx = context
+    value = lib.psl_registrable_domain(ctx, name.encode("ascii"))
+    if not value:
+        return None
+    root = value.decode("ascii")
+    # ANY | NO_STAR_RULE: unknown TLDs cannot authorize wider exceptions.
+    if not lib.psl_is_public_suffix2(ctx, value.split(b".", 1)[1], 7):
+        return None
+    if lib.psl_is_public_suffix2(ctx, value, 3):
+        return None
+    return root if name.endswith("." + root) else None
+
+def base_options(state):
     if state in RESOLVED or state == "routing":
         return ()
     if state == "partial-exact":
@@ -86,7 +131,19 @@ def options(state):
         return (CHOICES[2],)
     return CHOICES
 
-def checklist(items, states=None, count=None):
+def options(state, item=None, include_roots=True):
+    choices = base_options(state)
+    if (include_roots and item is not None and item["kind"] == "adlist"
+            and state in {"pending", "partial", "partial-exact"}):
+        root = registrable_parent(item["pattern"])
+        if root:
+            extra = (ROOT_COMMAND, "Разрешить всю зону " + root)
+            if CHOICES[2] in choices:
+                return choices[:-1] + (extra,) + choices[-1:]
+            return choices + (extra,)
+    return choices
+
+def checklist(items, states=None, count=None, include_roots=True):
     if states is None:
         states = ["pending" if i["kind"] == "adlist" else "routing" for i in items]
     count = len(items) if count is None else count
@@ -98,10 +155,11 @@ def checklist(items, states=None, count=None):
              "После выбора отметь подтверждение внизу. Пока проверка выполняется, не меняй флажки.", ""]
     for i, (item, state) in enumerate(zip(items, states), 1):
         lines += [f"**{i}. `{item['pattern']}` — {item['group']} ({item['severity']})**", "", STATUS[state]]
-        if options(state):
-            lines += [""] + ["- [ ] " + label for _, label in options(state)]
+        choices = options(state,item,include_roots)
+        if choices:
+            lines += [""] + ["- [ ] " + label for _, label in choices]
         lines += [""]
-    if any(options(state) for state in states):
+    if any(options(state,item,include_roots) for item,state in zip(items,states)):
         lines += ["- [ ] " + CONFIRM, "",
                   "Решения применяются только после подтверждения владельцем и успешного аудита. После обработки статусы обновляются; результат публикуется в комментарии."]
     lines += ["", "Маршрутизационные конфликты и скрытые строки требуют отдельной проверки."]

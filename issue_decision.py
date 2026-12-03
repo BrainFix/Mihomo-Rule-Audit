@@ -70,7 +70,15 @@ def checklist_choices(body, items, cfg=None, log=None, count=None):
     # Existing Issues remain usable; their first publication upgrades the UI.
     if section.startswith(notify.CHECKLIST_HEADER + "\n\n**Рассмотрено:"):
         canonical = notify.checklist(items,states_now,count)
-        option_sets = [notify.options(s) for s in states_now]
+        option_sets = [notify.options(s,i) for i,s in zip(items,states_now)]
+        # Accept the previous progress layout only if it matches exactly,
+        # without interpreting any new root option from untrusted text.
+        unchecked = "\n".join(line.replace("- [x] ", "- [ ] ", 1)
+                              if line.startswith("- [x] ") else line for line in actual)
+        old = notify.checklist(items,states_now,count,include_roots=False)
+        if unchecked == old:
+            canonical = old
+            option_sets = [notify.options(s,i,False) for i,s in zip(items,states_now)]
     else:
         canonical = notify.legacy_checklist(items)
         option_sets = [notify.CHOICES if i["kind"] == "adlist" else () for i in items]
@@ -111,6 +119,10 @@ def plan_checklist(selected, items, count, rows, cfg, log, number, run_id):
     results = []
     for command, item in selected:
         name = domain(parse_domain(item["pattern"])[0])
+        if command == notify.ROOT_COMMAND:
+            name = notify.registrable_parent(item["pattern"])
+            if not name:
+                raise DecisionError("Невозможно безопасно определить регистрируемую зону.")
         result = plan(command,name,[item],1,rows,cfg,log,number,run_id)
         if not result["already"]:
             destination = log["rejected"] if command == "отклонить" else cfg["allowlist"]
@@ -186,10 +198,15 @@ def plan(command, name, items, count, rows, cfg, log, issue_number, comment_id):
     direct = [overlap for overlap, _ in matches if overlap[0] == name]
     parent = command == "разрешить-зону" and any(
         later == (name, True) for _, later in matches)
-    if not direct and not parent:
+    root = command == notify.ROOT_COMMAND and any(
+        notify.registrable_parent(("+." if overlap[1] else "") + overlap[0]) == name
+        for overlap, _ in matches)
+    if command == notify.ROOT_COMMAND and not root:
+        raise DecisionError("Недопустимая регистрируемая зона: она должна соответствовать актуальному конфликту.")
+    if not direct and not parent and not root:
         raise DecisionError("Домен не относится к показанному пересечению Adlist в текущем снимке. Проверь адрес и актуальность конфликта.")
     reject = command == "отклонить"
-    suffix = command == "разрешить-зону" or (reject and any(p[1] for p in direct))
+    suffix = command in {"разрешить-зону",notify.ROOT_COMMAND} or (reject and any(p[1] for p in direct))
     pattern = (name, suffix)
     destination = log["rejected"] if reject else cfg["allowlist"]
     opposite = cfg["allowlist"] if reject else log["rejected"]

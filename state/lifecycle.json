@@ -1,0 +1,198 @@
+{
+  "approved": {
+    "active": [
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "sider.ai",
+        "reason": "Доменная зона сервиса Sider AI."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "notifications.googleapis.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "homeconnectegw.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      }
+    ],
+    "archived": []
+  },
+  "rejected": {
+    "active": [
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "api.parse.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc-boot.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc0-normal-alisg.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc0-normal-my.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc0-normal-sg1.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc0-normal-useast1a.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc100-alisg.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc100-my.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc100-useast1a.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc100-useast2a.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc16-normal-ie.tiktokv.eu",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc16-normal-no1a.tiktokv.eu",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc16-normal-useast5.tiktokv.us",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc16-normal-useast8.tiktokv.us",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc16-normal-useast8.us.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc16-normal-useastred.tiktokv.eu",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc16-normal-zr-alisg.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc16-normal-zr-useast1a.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc16-platform-alisg.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc16-platform-my.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc16-platform-useast1a.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc16-platform-useast2a.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc16-platform-useast5.us.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc19-normal-ie.tiktokv.eu",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc19-normal-no1a.tiktokv.eu",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc19-normal-useast5.tiktokv.us",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc19-normal-useast8.tiktokv.us",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc19-normal-useastred.tiktokv.eu",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc31-normal-zr-useast1a.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc31-platform-alisg.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc31-platform-useast1a.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc31-platform-useast2a.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tnc58-platform-ycru.tiktokv.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "update.fbsbx.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      }
+    ],
+    "archived": []
+  },
+  "technical_fallback": false
+}

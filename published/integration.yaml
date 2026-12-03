@@ -1,7 +1,7 @@
 # Merge these providers into the existing rule-providers section.
 rule-providers:
   adlist@domain: {type: http, behavior: domain, format: mrs, interval: 86400, url: https://github.com/zxc-rv/ad-filter/releases/latest/download/adlist.mrs}
-  allowlist@domain: {type: http, behavior: domain, format: mrs, interval: 21600, url: https://raw.githubusercontent.com/BrainFix/Mihomo-Rule-Audit/main/published/allowlist.mrs}
+  allowlist@domain: {type: http, behavior: domain, format: mrs, interval: 86400, url: https://raw.githubusercontent.com/BrainFix/Mihomo-Rule-Audit/main/published/allowlist.mrs}
 
 # Place the following rule before ordinary routing rules.
 rules:

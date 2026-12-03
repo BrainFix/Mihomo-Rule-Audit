@@ -8852,7 +8852,7 @@ adlist@domain	+.logs.netflix.com	refilter@domain	+.netflix.com	REJECT	Забло
 adlist@domain	+.logs.us-east-1.internal.dradis.netflix.com	refilter@domain	+.netflix.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.logs.us-east-2.internal.dradis.netflix.com	refilter@domain	+.netflix.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.logs.us-west-2.internal.dradis.netflix.com	refilter@domain	+.netflix.com	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.logs.v2.homeconnectegw.com	brainfix@domain	+.homeconnectegw.com	REJECT	BrainFix	review-adlist
+adlist@domain	+.logs.v2.homeconnectegw.com	brainfix@domain	+.homeconnectegw.com	REJECT	BrainFix	approved-exception
 adlist@domain	+.logs.walkme.com.edgekey.net	akamai@domain	+.edgekey.net	REJECT	CDN	review-adlist
 adlist@domain	+.logsdk.qq.com	refilter@domain	+.qq.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.logz.tekiusa.com.cdn.cloudflare.net	cloudflare@domain	+.cloudflare.net	REJECT	CDN	review-adlist
@@ -10071,7 +10071,7 @@ adlist@domain	+.notica-a1ab9.web.app	google@domain	+.web.app	REJECT	Google	revie
 adlist@domain	+.notificationbyfacebook.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist
 adlist@domain	+.notificationbyfacebook.web.app	google@domain	+.web.app	REJECT	Google	review-adlist
 adlist@domain	+.notifications-lucky-cake-eastcloud67.fresfst.workers.dev	cloudflare@domain	+.workers.dev	REJECT	CDN	review-adlist
-adlist@domain	+.notifications.googleapis.com	google@domain	+.googleapis.com	REJECT	Google	partially-excepted
+adlist@domain	+.notifications.googleapis.com	google@domain	+.googleapis.com	REJECT	Google	approved-exception
 adlist@domain	+.nottingham.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.noumeabourali00120.web.app	google@domain	+.web.app	REJECT	Google	review-adlist
 adlist@domain	+.nounouri.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist

@@ -6828,8 +6828,8 @@ adlist@domain	+.frontend-event-api.hostinger.com	refilter@domain	+.hostinger.com
 adlist@domain	+.frontend-event-api.hostinger.com.cdn.cloudflare.net	cloudflare@domain	+.cloudflare.net	REJECT	CDN	review-adlist
 adlist@domain	+.frontier.byteoversea.com	refilter@domain	+.byteoversea.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.frontier.capcutw.us.edgesuite.net	akamai@domain	+.edgesuite.net	REJECT	CDN	review-adlist
-adlist@domain	+.frontier.musical.ly	tiktok@domain	+.musical.ly	REJECT	TikTok	review-adlist
-adlist@domain	+.frontier.musical.ly	refilter@domain	+.musical.ly	REJECT	Заблок. сервисы	review-adlist
+adlist@domain	+.frontier.musical.ly	tiktok@domain	+.musical.ly	REJECT	TikTok	approved-exception
+adlist@domain	+.frontier.musical.ly	refilter@domain	+.musical.ly	REJECT	Заблок. сервисы	approved-exception
 adlist@domain	+.frontiercomm.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.frontline.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.frontline.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
@@ -14385,8 +14385,8 @@ adlist@domain	+.tmobileusa.d1.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	
 adlist@domain	+.tms.wape.autodesk.com	refilter@domain	+.autodesk.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.tmz.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.tmz.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.tnc-boot.tiktokv.com	tiktok@domain	+.tiktokv.com	REJECT	TikTok	review-adlist
-adlist@domain	+.tnc-boot.tiktokv.com	refilter@domain	+.tiktokv.com	REJECT	Заблок. сервисы	review-adlist
+adlist@domain	+.tnc-boot.tiktokv.com	tiktok@domain	+.tiktokv.com	REJECT	TikTok	approved-exception
+adlist@domain	+.tnc-boot.tiktokv.com	refilter@domain	+.tiktokv.com	REJECT	Заблок. сервисы	approved-exception
 adlist@domain	+.tnc0-normal-alisg.tiktokv.com	tiktok@domain	+.tiktokv.com	REJECT	TikTok	review-adlist
 adlist@domain	+.tnc0-normal-alisg.tiktokv.com	refilter@domain	+.tiktokv.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.tnc0-normal-my.tiktokv.com	tiktok@domain	+.tiktokv.com	REJECT	TikTok	review-adlist

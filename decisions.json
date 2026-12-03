@@ -1,20 +1,4 @@
 {
   "description": "Отклонённые исключения из Adlist. Каждая запись содержит type, value и reason.",
-  "rejected": [
-    {
-      "type": "DOMAIN-SUFFIX",
-      "value": "androidtvchannels-pa.googleapis.com",
-      "reason": "Решение владельца по Issue #2. Рекомендательные каналы Android TV; необходимости разблокировки не установлено."
-    },
-    {
-      "type": "DOMAIN-SUFFIX",
-      "value": "kaggle.io",
-      "reason": "Решение владельца по Issue #2. Неиспользуемый сервис; необходимости исключения не установлено."
-    },
-    {
-      "type": "DOMAIN-SUFFIX",
-      "value": "update.fbsbx.com",
-      "reason": "Решение владельца по Issue #2. Функциональное назначение и необходимость исключения не подтверждены."
-    }
-  ]
+  "rejected": []
 }

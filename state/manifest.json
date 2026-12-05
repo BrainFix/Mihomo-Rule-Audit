@@ -5,8 +5,8 @@
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/asn/AS22697.mrs"
   },
   "adlist@domain": {
-    "entries": 223908,
-    "sha256": "ae1599884cfff70d4e907744d2baf2ee558406fbfb68c04200d21bfc1bd471f8",
+    "entries": 234914,
+    "sha256": "454d46140b47bacb0e94fde095214087ff2d1900fd530c5fd31c592bdd2f86eb",
     "url": "https://github.com/zxc-rv/ad-filter/releases/latest/download/adlist.mrs"
   },
   "akamai@domain": {
@@ -35,8 +35,8 @@
     "url": "https://raw.githubusercontent.com/BrainFix/BrainFix-List/main/BrainFix.mrs"
   },
   "category-ai@domain": {
-    "entries": 223,
-    "sha256": "2e0efd812916c5d64dd9df3d3d6b73498d8300bb2189fec48f7f147eb88fc93f",
+    "entries": 227,
+    "sha256": "fb7a760e7a3ab1c43b7023904bcce613c896678ddbef87b7c9933ab0268c56e1",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs"
   },
   "cdn77@ipcidr": {

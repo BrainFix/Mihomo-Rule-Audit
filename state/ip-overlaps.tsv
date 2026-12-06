@@ -72,6 +72,7 @@ amazon@ipcidr	137.184.253.0/24	oracle@ipcidr	137.184.253.0/24	CDN	CDN
 amazon@ipcidr	139.60.200.0/21	oracle@ipcidr	139.60.200.0/21	CDN	CDN
 oracle@ipcidr	140.204.0.0/16	vodafone@ipcidr	140.204.0.0/16	CDN	CDN
 amazon@ipcidr	143.109.52.0/22	ovh@ipcidr	143.109.54.0/24	CDN	CDN
+amazon@ipcidr	149.112.61.0/24	oracle@ipcidr	149.112.61.0/24	CDN	CDN
 amazon@ipcidr	151.247.76.0/23	ovh@ipcidr	151.247.76.0/24	CDN	CDN
 scaleway@ipcidr	159.242.229.0/24	cdn77@ipcidr	159.242.228.0/23	CDN	CDN
 amazon@ipcidr	162.215.224.0/23	oracle@ipcidr	162.214.0.0/15	CDN	CDN

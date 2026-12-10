@@ -5,8 +5,8 @@
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/asn/AS22697.mrs"
   },
   "adlist@domain": {
-    "entries": 231071,
-    "sha256": "484e6836c1a9456975445cdd74c920acb2ffabac1cd4c38ffbfe2399c8598069",
+    "entries": 234251,
+    "sha256": "0c28ee0b7e6221ebcb9ce0d048ec6b97cf47f9b419b61c441bb965335293bc6d",
     "url": "https://github.com/zxc-rv/ad-filter/releases/latest/download/adlist.mrs"
   },
   "akamai@domain": {
@@ -30,13 +30,13 @@
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/amazon@ipcidr.mrs"
   },
   "brainfix@domain": {
-    "entries": 7,
-    "sha256": "534c124ac59edcb6a3183c82714749cff49fa86ba4b945885767b3029d25df78",
+    "entries": 12,
+    "sha256": "0a13a62979d9d7d2d0424d071675bec9054ca35c5722ae0184930e281f7766c0",
     "url": "https://raw.githubusercontent.com/BrainFix/BrainFix-List/main/BrainFix.mrs"
   },
   "category-ai@domain": {
-    "entries": 227,
-    "sha256": "fb7a760e7a3ab1c43b7023904bcce613c896678ddbef87b7c9933ab0268c56e1",
+    "entries": 229,
+    "sha256": "d4fe8dce795268f21ebb3ff901e954bfb70184c76f1d582238c813d4df118a5c",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs"
   },
   "cdn77@ipcidr": {

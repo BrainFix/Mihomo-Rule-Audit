@@ -53,6 +53,7 @@ amazon@ipcidr	103.29.84.0/23	oracle@ipcidr	103.29.84.0/23	CDN	CDN
 amazon@ipcidr	103.42.224.0/23	oracle@ipcidr	103.42.224.0/23	CDN	CDN
 amazon@ipcidr	103.73.84.0/23	cloudflare@ipcidr	103.73.84.0/23	CDN	CDN
 amazon@ipcidr	103.81.52.0/24	oracle@ipcidr	103.81.52.0/24	CDN	CDN
+cloudflare@ipcidr	103.143.32.0/23	oracle@ipcidr	103.143.32.0/24	CDN	CDN
 akamai@ipcidr	104.64.0.0/10	vodafone@ipcidr	104.94.18.0/23	CDN	CDN
 akamai@ipcidr	104.64.0.0/10	vodafone@ipcidr	104.94.102.0/24	CDN	CDN
 akamai@ipcidr	104.64.0.0/10	vodafone@ipcidr	104.113.240.0/22	CDN	CDN

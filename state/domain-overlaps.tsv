@@ -3292,7 +3292,6 @@ category-ai@domain	copilot-workspace.githubnext.com	github@domain	copilot-worksp
 category-ai@domain	copilot-workspace.githubnext.com	github@domain	+.githubnext.com	AI	GitHub	routing-overlap
 category-ai@domain	+.copilot.microsoft.com	refilter@domain	+.copilot.microsoft.com	AI	Заблок. сервисы	routing-overlap
 category-ai@domain	copilotprodattachments.blob.core.windows.net	github@domain	copilotprodattachments.blob.core.windows.net	AI	GitHub	routing-overlap
-adlist@domain	+.coratechcoin-engine.com	refilter@domain	+.coratechcoin-engine.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.cornandsoybeandigest.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.cornandsoybeandigest.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.corner.ch.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
@@ -5469,6 +5468,7 @@ adlist@domain	+.dhgywazgeek0d.cloudfront.net	amazon@domain	+.cloudfront.net	REJE
 adlist@domain	+.dhl.de.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.dhlcom.d3.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.dhlcom.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
+adlist@domain	+.dhldocument-delivery-flo8382.s3.eu-north-1.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
 adlist@domain	+.dhpikd1t89arn.cloudfront.net	amazon@domain	+.cloudfront.net	REJECT	CDN	review-adlist
 adlist@domain	+.dhrhzii89gpwo.cloudfront.net	amazon@domain	+.cloudfront.net	REJECT	CDN	review-adlist
 adlist@domain	+.dhzws7l31cq8p.cloudfront.net	amazon@domain	+.cloudfront.net	REJECT	CDN	review-adlist
@@ -5743,7 +5743,6 @@ adlist@domain	+.dollywood.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJ
 adlist@domain	+.domappcheckelnino13.web.app	google@domain	+.web.app	REJECT	Google	review-adlist
 adlist@domain	+.domappcheckomeg16.web.app	google@domain	+.web.app	REJECT	Google	review-adlist
 adlist@domain	+.domappcheckomeg17.web.app	google@domain	+.web.app	REJECT	Google	review-adlist
-adlist@domain	+.domappcheckomeg32.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist
 github@domain	+.github.io	refilter@domain	+.dominicusin.github.io	GitHub	Заблок. сервисы	routing-overlap
 adlist@domain	+.dominos.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.dominos.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
@@ -5967,7 +5966,6 @@ twitch@domain	dykkng5hnh52u.cloudfront.net	amazon@domain	+.cloudfront.net	Twitch
 adlist@domain	+.dykwdhfiuha6l.cloudfront.net	amazon@domain	+.cloudfront.net	REJECT	CDN	review-adlist
 adlist@domain	+.dymwsh1c2kslr.cloudfront.net	amazon@domain	+.cloudfront.net	REJECT	CDN	review-adlist
 adlist@domain	+.dyn.tnaflix.com	refilter@domain	+.tnaflix.com	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.dynamicedge-ai-pro.com	refilter@domain	+.dynamicedge-ai-pro.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.dyodrs1kxvg6o.cloudfront.net	amazon@domain	+.cloudfront.net	REJECT	CDN	review-adlist
 adlist@domain	+.dyrfxuvraq0fk.cloudfront.net	amazon@domain	+.cloudfront.net	REJECT	CDN	review-adlist
 adlist@domain	+.dyson.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
@@ -9545,7 +9543,6 @@ adlist@domain	+.monitor.music.qq.com	refilter@domain	+.qq.com	REJECT	Забло�
 adlist@domain	+.monoprice.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.monsanto.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.monspar.be.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.montelsyvrapro.com	refilter@domain	+.montelsyvrapro.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.montgomeryadvertiser.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.montgomeryadvertiser.com.ssl.d1.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.moodys.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
@@ -9962,7 +9959,6 @@ adlist@domain	+.nissanheliosna.d3.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJ
 adlist@domain	+.nissanheliosna.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.nissanheliossa.d3.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.nissanheliossa.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.nissanjp.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.nitrous-analytics.s3.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
 adlist@domain	+.nkis.nikkei.com	refilter@domain	+.nikkei.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.nl-c4d.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist
@@ -14283,6 +14279,7 @@ adlist@domain	+.tirerack.d1.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	З
 adlist@domain	+.tirerack.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.titan.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.titancompanylimited.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
+adlist@domain	+.tivan.video.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	review-adlist
 adlist@domain	+.tiwofiana1.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist
 adlist@domain	+.tiwofiana12.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist
 adlist@domain	+.tiwofiana12.web.app	google@domain	+.web.app	REJECT	Google	review-adlist
@@ -14891,6 +14888,7 @@ adlist@domain	+.usdclog-nginx-hik-connect-us-237022769.us-east-1.elb.amazonaws.c
 adlist@domain	+.use.hetzner.com	refilter@domain	+.hetzner.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.use.hetzner.com	hetzner@domain	+.hetzner.com	REJECT	CDN	review-adlist
 adlist@domain	+.usfoods.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
+adlist@domain	+.usga.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 twitch@domain	+.ttvnw.net	refilter@domain	+.usher.ttvnw.net	Twitch	Заблок. сервисы	routing-overlap
 adlist@domain	+.usonly.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.uspharmacopeia.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
@@ -14968,7 +14966,6 @@ adlist@domain	+.vedaqa.analytics.roche.com.cdn.cloudflare.net	cloudflare@domain	
 adlist@domain	+.vehiculosocasionalava.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.vehiculosocasionlarioja.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.vehlo-analytics-708071331.us-east-2.elb.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
-adlist@domain	+.velmocoin-system.com	refilter@domain	+.velmocoin-system.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.venclextahcp.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.venclextahcp.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.venezia-measurements.s3-external-1.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
@@ -15975,7 +15972,6 @@ adlist@domain	+.zacks.com.ssl.d2.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJE
 adlist@domain	+.zacks.d2.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.zagg.com.ssl.d2.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.zagg.d2.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.zahlentis-software.com	refilter@domain	+.zahlentis-software.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.zales.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.zales.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.zalesoutlet.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist

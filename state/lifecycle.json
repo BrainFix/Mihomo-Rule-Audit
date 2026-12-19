@@ -15,6 +15,51 @@
         "type": "DOMAIN-SUFFIX",
         "value": "homeconnectegw.com",
         "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "ec.yimg.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "edgecast-vod.yimg.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "ganon.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "geo.query.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "geo.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "jill.fc.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "onepush.query.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "readmo.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "us.js2.yimg.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
       }
     ],
     "archived": []
@@ -190,6 +235,191 @@
         "type": "DOMAIN-SUFFIX",
         "value": "update.fbsbx.com",
         "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "360.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "3p-geo.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "3p-udc.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "admarketing.yahoo.net",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "ads.auctions.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "ads.finance.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "ads.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "ads.yimg.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "adserver.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "adspecs.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "advertising.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "afb.adx.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "analytics-455007615.collector.yahoo.net",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "analytics.query.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "analytics.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "beacon.aceservices.yahoo.net",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "beacon.fantasysports.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "beap-bc.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "cerebro.edna.yahoo.net",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "cookiex.ngd.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "gemini.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "log.fc.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "marketingsolutions.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "noa.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "nol.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "pbd.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "pbs.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "pclick.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "pubgw.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "ras.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "richmedia.yimg.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "ssp.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "udcm.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "us.a1.yimg.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "wc.yahoodns.net",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "ybp.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "ysm.yahoo.com",
+        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
       }
     ],
     "archived": []

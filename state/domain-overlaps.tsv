@@ -6019,7 +6019,7 @@ adlist@domain	+.eatoncorporation.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJE
 adlist@domain	+.eb-web-analytics-worker.peter-13d.workers.dev	cloudflare@domain	+.workers.dev	REJECT	CDN	review-adlist
 adlist@domain	+.ebenv-074232031867-prod-matomo.eba-sjkgc7ae.eu-central-1.elasticbeanstalk.com	amazon@domain	+.elasticbeanstalk.com	REJECT	CDN	review-adlist
 adlist@domain	+.ec.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.ec.yimg.com	brainfix@domain	+.yimg.com	REJECT	BrainFix	review-adlist
+adlist@domain	+.ec.yimg.com	brainfix@domain	+.yimg.com	REJECT	BrainFix	approved-exception
 adlist@domain	+.ec2-13-230-253-66.ap-northeast-1.compute.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
 adlist@domain	+.ecampus.com.d1.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.ecampus.com.ssl.d1.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
@@ -6040,7 +6040,7 @@ adlist@domain	+.eddiev.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT
 meta@domain	+.instagram.com	refilter@domain	+.edge-chat.instagram.com	Meta	Заблок. сервисы	routing-overlap
 meta@domain	+.facebook.com	refilter@domain	+.edge-mqtt.facebook.com	Meta	Заблок. сервисы	routing-overlap
 adlist@domain	+.edge.ca.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.edgecast-vod.yimg.com	brainfix@domain	+.yimg.com	REJECT	BrainFix	review-adlist
+adlist@domain	+.edgecast-vod.yimg.com	brainfix@domain	+.yimg.com	REJECT	BrainFix	approved-exception
 adlist@domain	+.edgestar.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.edifice-watches.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.edifice-watches.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
@@ -6883,7 +6883,7 @@ adlist@domain	+.gamespot.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJE
 adlist@domain	+.gametimepa.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.gamma.acca-metrics.aeg.amazon.dev	amazon@domain	+.amazon.dev	REJECT	CDN	review-adlist
 adlist@domain	+.gannettdigital.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.ganon.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	review-adlist
+adlist@domain	+.ganon.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	approved-exception
 adlist@domain	+.gapfactory.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.garageandsocial.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 google@domain	+.blogspot.com	refilter@domain	+.garmatny.blogspot.com	Google	Заблок. сервисы	routing-overlap
@@ -6957,8 +6957,8 @@ adlist@domain	+.genworth.com.ssl.d2.sc.omtrdc.net	refilter@domain	+.omtrdc.net	R
 adlist@domain	+.genworthdirect.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.geo-analytics-premierleague-com-390253152.eu-west-2.elb.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
 adlist@domain	+.geo.adobe.com	refilter@domain	+.adobe.com	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.geo.query.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	review-adlist
-adlist@domain	+.geo.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	review-adlist
+adlist@domain	+.geo.query.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	approved-exception
+adlist@domain	+.geo.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	approved-exception
 adlist@domain	+.geo2.adobe.com	refilter@domain	+.adobe.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.geonedgia-parquet-files.s3.us-west-1.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
 adlist@domain	+.geotargetly-1a441.appspot.com	google@domain	+.appspot.com	REJECT	Google	review-adlist
@@ -8020,7 +8020,7 @@ adlist@domain	+.jewson.co.uk.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJE
 adlist@domain	+.jgqshpywuke.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist
 adlist@domain	+.jh-profishop.at.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.jh-profishop.de.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.jill.fc.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	review-adlist
+adlist@domain	+.jill.fc.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	approved-exception
 adlist@domain	+.jioads.akamaized.net	akamai@domain	+.akamaized.net	REJECT	CDN	review-adlist
 adlist@domain	+.jioadsweb.akamaized.net	akamai@domain	+.akamaized.net	REJECT	CDN	review-adlist
 adlist@domain	+.jjill.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
@@ -10186,7 +10186,7 @@ adlist@domain	+.onemarketingaztec.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJ
 adlist@domain	+.onemarketinguxp.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.onemarketinguxp.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.onemazdausa.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.onepush.query.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	review-adlist
+adlist@domain	+.onepush.query.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	approved-exception
 adlist@domain	+.onetime.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.onfact5-production.web.app	google@domain	+.web.app	REJECT	Google	review-adlist
 adlist@domain	+.online-verification-olb.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist
@@ -11080,7 +11080,7 @@ adlist@domain	+.rdudeboygay.firebaseapp.com	google@domain	+.firebaseapp.com	REJE
 adlist@domain	+.rdudeboygay.web.app	google@domain	+.web.app	REJECT	Google	review-adlist
 adlist@domain	+.reachableads-av.s3.ap-southeast-1.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
 adlist@domain	+.reactivate-device.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist
-adlist@domain	+.readmo.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	review-adlist
+adlist@domain	+.readmo.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	approved-exception
 adlist@domain	+.reagroup.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.realcanadiansuperstore.ca.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.realcommercial.com.au.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
@@ -14865,7 +14865,7 @@ adlist@domain	+.us.a1.yimg.com	brainfix@domain	+.yimg.com	REJECT	BrainFix	review
 adlist@domain	+.us.d2.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.us.doubleclick.net	google@domain	+.doubleclick.net	REJECT	Google	review-adlist
 adlist@domain	+.us.doubleclick.net	refilter@domain	+.doubleclick.net	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.us.js2.yimg.com	brainfix@domain	+.yimg.com	REJECT	BrainFix	review-adlist
+adlist@domain	+.us.js2.yimg.com	brainfix@domain	+.yimg.com	REJECT	BrainFix	approved-exception
 adlist@domain	+.us.l.qq.com	refilter@domain	+.qq.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.us.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.us.ssl.d2.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist

@@ -446,6 +446,11 @@
       "type": "DOMAIN-SUFFIX",
       "value": "us.js2.yimg.com",
       "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "tivan.video.yahoo.com",
+      "reason": "Решение владельца: Issue #6, запуск 50536627748 (флажки)."
     }
   ],
   "notes": [

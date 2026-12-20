@@ -355,6 +355,16 @@
       "type": "DOMAIN-SUFFIX",
       "value": "ysm.yahoo.com",
       "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "edge-prebid-pbs.g03.yahoodns.net",
+      "reason": "Решение владельца: Issue #7, запуск 50631023776 (флажки)."
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "xmlp.search.yahoo.com",
+      "reason": "Решение владельца: Issue #7, запуск 50631023776 (флажки)."
     }
   ]
 }

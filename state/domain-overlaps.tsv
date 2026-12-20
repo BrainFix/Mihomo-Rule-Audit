@@ -5237,7 +5237,7 @@ adlist@domain	+.data.msn.com	refilter@domain	+.msn.com	REJECT	Заблок. се
 adlist@domain	+.data.qq.com	refilter@domain	+.qq.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.data.sendpulse.ua	refilter@domain	+.sendpulse.ua	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.datacenterworld.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.datacollector.payments.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	review-adlist
+adlist@domain	+.datacollector.payments.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	approved-exception
 adlist@domain	+.datamanie.cz.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.datamanie.cz.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.datamonitorhealthcare.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist

@@ -451,6 +451,11 @@
       "type": "DOMAIN-SUFFIX",
       "value": "tivan.video.yahoo.com",
       "reason": "Решение владельца: Issue #6, запуск 50536627748 (флажки)."
+    },
+    {
+      "type": "DOMAIN-SUFFIX",
+      "value": "datacollector.payments.yahoo.com",
+      "reason": "Решение владельца: Issue #7, запуск 50631023776 (флажки)."
     }
   ],
   "notes": [

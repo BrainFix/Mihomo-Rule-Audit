@@ -25,8 +25,8 @@
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/amazon.mrs"
   },
   "amazon@ipcidr": {
-    "entries": 6370,
-    "sha256": "25f6ebea0e8bd43f12e0d359273745298be4a722453fb2c19a653de287cc11f0",
+    "entries": 6395,
+    "sha256": "1c84d06900851247d893f33798330efdc8c389c1f5e859768e3316e688a42e75",
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/amazon@ipcidr.mrs"
   },
   "brainfix@domain": {
@@ -35,13 +35,13 @@
     "url": "https://raw.githubusercontent.com/BrainFix/BrainFix-List/main/BrainFix.mrs"
   },
   "category-ai@domain": {
-    "entries": 241,
-    "sha256": "48b7d01a047f07fd7db20007d8044a0dd7280e9ce915d9bebfafd7d3d1bcfc12",
+    "entries": 249,
+    "sha256": "4172d7fd0133ac7ab400f32a8781025d4476734cadea6b50304a4da847a1bceb",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs"
   },
   "cdn77@ipcidr": {
-    "entries": 221,
-    "sha256": "31ae879f47ff3d45dfed941cccc4dd459e15a8f58bb5e5ac702270ce480379d3",
+    "entries": 223,
+    "sha256": "dd66eeb44d88c4d05810725004a2cd11d063178b548a172ea7a0b3beced56259",
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/cdn77@ipcidr.mrs"
   },
   "cloudflare@domain": {
@@ -50,8 +50,8 @@
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cloudflare.mrs"
   },
   "cloudflare@ipcidr": {
-    "entries": 1512,
-    "sha256": "5954e4219d79620c73881b9fcecbc2e942a64847409fd1b5417d3536c9636752",
+    "entries": 1515,
+    "sha256": "d9a197ad199a9799225b50bfc62ac2bbdf73296c1770b5b7b18eef0e2579d893",
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/cloudflare@ipcidr.mrs"
   },
   "digitalocean@domain": {
@@ -81,7 +81,7 @@
   },
   "gcore@ipcidr": {
     "entries": 411,
-    "sha256": "67a025c6528836f721cd8f95e165f3d3cb982ec7f72fb994c3b66655ceaa20de",
+    "sha256": "c95f5c0de2c6b7c43d7a0f844927d28878fa0e84549bfb9e0f43977d9c9389cb",
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/gcore@ipcidr.mrs"
   },
   "github@domain": {
@@ -105,8 +105,8 @@
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hetzner.mrs"
   },
   "hetzner@ipcidr": {
-    "entries": 117,
-    "sha256": "575f506d569c44fbf0abff240d257cebc201cb91b2841e6e68de5d639341308d",
+    "entries": 114,
+    "sha256": "981fcdf5233737d4f7f54e682c250e139d4260d265fbb8f96834eaa92ef86ad8",
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/hetzner@ipcidr.mrs"
   },
   "meta@domain": {
@@ -115,8 +115,8 @@
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/meta.mrs"
   },
   "meta@ipcidr": {
-    "entries": 95,
-    "sha256": "ae8a2fc5376e485e1dad3c4a5864300a0e3526ec477f76165358cd42da7c2de4",
+    "entries": 96,
+    "sha256": "2b96fd5ec827947551a5d34d83236f2c2ed57877064cd0f0d69021b7d8988cd4",
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/meta@ipcidr.mrs"
   },
   "oracle@domain": {
@@ -125,13 +125,13 @@
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/oracle.mrs"
   },
   "oracle@ipcidr": {
-    "entries": 1730,
-    "sha256": "e504eb26cfb5a9f846e37be713d851616d42b06ee36c1e81c539f7f169f89d4d",
+    "entries": 1745,
+    "sha256": "fc2267f9121e6dc7f156bc9269e49b0251078bba737df6709d6dc587feb3e793",
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/oracle@ipcidr.mrs"
   },
   "ovh@ipcidr": {
     "entries": 793,
-    "sha256": "a05ba0dc8c5b9dfe42e439aff175012251bc8a9462822c7a8785e0ec1b5b1562",
+    "sha256": "db273d1b79fc919db37e088591f3c6b2dc8ba65875f8250b681ec46011f777d8",
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/ovh@ipcidr.mrs"
   },
   "reddit@domain": {
@@ -195,13 +195,13 @@
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.mrs"
   },
   "vodafone@ipcidr": {
-    "entries": 1797,
-    "sha256": "a432c997528ef30730ecb460cf88a9df59403cdcf4c44bc8786d4501722fb8bb",
+    "entries": 1800,
+    "sha256": "be27fd5e697418b4711fa58f49b6f47a539fab3cd6dc91e94b004df0ede7df18",
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/vodafone@ipcidr.mrs"
   },
   "vultr@ipcidr": {
-    "entries": 144,
-    "sha256": "15e90d90deb71d974a13afae4d15726a599c1abf5b221ba1f9208f8a0d578f42",
+    "entries": 145,
+    "sha256": "73dac5e9e908904223ae43fa0c4140cf8a6576e916feb6e4c8d12d6f75e48825",
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/vultr@ipcidr.mrs"
   },
   "youtube@domain": {

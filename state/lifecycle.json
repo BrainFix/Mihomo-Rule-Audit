@@ -8,11 +8,6 @@
       },
       {
         "type": "DOMAIN-SUFFIX",
-        "value": "notifications.googleapis.com",
-        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
-      },
-      {
-        "type": "DOMAIN-SUFFIX",
         "value": "homeconnectegw.com",
         "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
       },
@@ -67,7 +62,13 @@
         "reason": "Решение владельца: Issue #6, запуск 50536627748 (флажки)."
       }
     ],
-    "archived": []
+    "archived": [
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "notifications.googleapis.com",
+        "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
+      }
+    ]
   },
   "rejected": {
     "active": [

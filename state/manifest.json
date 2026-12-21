@@ -35,8 +35,8 @@
     "url": "https://raw.githubusercontent.com/BrainFix/BrainFix-List/main/BrainFix.mrs"
   },
   "category-ai@domain": {
-    "entries": 249,
-    "sha256": "4172d7fd0133ac7ab400f32a8781025d4476734cadea6b50304a4da847a1bceb",
+    "entries": 250,
+    "sha256": "65dc315b4e4ff919d317efee81a81b37e37d78955be4d275e25502e32e3a1a98",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs"
   },
   "cdn77@ipcidr": {

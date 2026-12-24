@@ -5,8 +5,8 @@
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/asn/AS22697.mrs"
   },
   "adlist@domain": {
-    "entries": 239310,
-    "sha256": "926f78752ab36b3dcd68affe7f077527911908953701028d2e09ffa5124cb0f2",
+    "entries": 239964,
+    "sha256": "c19a10bf2eeab5c12b3801c48d28d8b241183c3115763f10ab5e6c307125f3bc",
     "url": "https://github.com/zxc-rv/ad-filter/releases/latest/download/adlist.mrs"
   },
   "akamai@domain": {
@@ -20,8 +20,8 @@
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/akamai@ipcidr.mrs"
   },
   "amazon@domain": {
-    "entries": 247,
-    "sha256": "ea159f7916ad9cebf18c88bc37a56d3871607027089af254bcb44985a748bd23",
+    "entries": 237,
+    "sha256": "34380e7dadc118a38c9e3a88ef2da88dd180bb0d2206cfdd0f368cb5d78d1cce",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/amazon.mrs"
   },
   "amazon@ipcidr": {
@@ -85,13 +85,13 @@
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/gcore@ipcidr.mrs"
   },
   "github@domain": {
-    "entries": 66,
-    "sha256": "a15bd2cdd84db2ebcdca1ae3041265f90172445ebd6c07a6eb3118e5929e5fac",
+    "entries": 64,
+    "sha256": "a0e1ab9018ff089483694748dba30d37a54954c855fe330d7e0965b77cb4a546",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs"
   },
   "google@domain": {
-    "entries": 1062,
-    "sha256": "9ce4574d0e1077a565feef3c3f33de5ab50ac686c62738b039f5849c8db8a3e3",
+    "entries": 942,
+    "sha256": "bbe551351d6cc3e134d461dc50293f636a32c843b3324d2da30745e1eda661a3",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs"
   },
   "google@ipcidr": {
@@ -110,8 +110,8 @@
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/hetzner@ipcidr.mrs"
   },
   "meta@domain": {
-    "entries": 557,
-    "sha256": "b31f078d30d488cb746296dce1e218c714861b831eccb9c315f703adbdc2a561",
+    "entries": 556,
+    "sha256": "6bd94c7c7717edcba5690e2188660c868edfcb683606559413d1c5f27f6c81cf",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/meta.mrs"
   },
   "meta@ipcidr": {

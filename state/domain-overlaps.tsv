@@ -1052,7 +1052,8 @@ adlist@domain	+.agris-analytics.review.fao.org.cdn.cloudflare.net	cloudflare@dom
 adlist@domain	+.agrizzap.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist
 adlist@domain	+.agrrzty.web.app	google@domain	+.web.app	REJECT	Google	review-adlist
 adlist@domain	+.ahw2lok.txxx.com	refilter@domain	+.txxx.com	REJECT	Заблок. сервисы	review-adlist
-category-ai@domain	ai.google.dev	google@domain	+.google.dev	AI	Google	routing-overlap
+category-ai@domain	+.ai.dev	google@domain	+.ai.dev	AI	Google	routing-overlap
+category-ai@domain	+.ai.google.dev	google@domain	+.google.dev	AI	Google	routing-overlap
 adlist@domain	+.ai.love4porn.com	refilter@domain	+.love4porn.com	REJECT	Заблок. сервисы	review-adlist
 category-ai@domain	+.ai.meta.com	meta@domain	+.meta.com	AI	Meta	routing-overlap
 category-ai@domain	+.ai.studio	google@domain	+.ai.studio	AI	Google	routing-overlap
@@ -1061,9 +1062,9 @@ adlist@domain	+.aia.com.ssl.d1.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT
 adlist@domain	+.aiagroup.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 category-ai@domain	aicode.clients.google.com	google@domain	+.google.com	AI	Google	routing-overlap
 category-ai@domain	aicode.clients6.google.com	google@domain	+.google.com	AI	Google	routing-overlap
-category-ai@domain	+.aicode.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
+category-ai@domain	aicode.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
 adlist@domain	+.aicpa.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-category-ai@domain	+.aida.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
+category-ai@domain	aida.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
 adlist@domain	+.aide-a-proteger-vos-donnees-1.web.app	google@domain	+.web.app	REJECT	Google	review-adlist
 category-ai@domain	+.aidemos.meta.com	meta@domain	+.meta.com	AI	Meta	routing-overlap
 adlist@domain	+.aidsvc.netflix.com	refilter@domain	+.netflix.com	REJECT	Заблок. сервисы	review-adlist
@@ -1091,7 +1092,7 @@ adlist@domain	+.airrsv.net.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT
 adlist@domain	+.airseychelles.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.airtv.net.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.ais.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-category-ai@domain	+.aisandbox-pa.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
+category-ai@domain	aisandbox-pa.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
 category-ai@domain	+.aistudio.google.com	refilter@domain	+.aistudio.google.com	AI	Заблок. сервисы	routing-overlap
 category-ai@domain	+.aistudio.google.com	google@domain	+.google.com	AI	Google	routing-overlap
 google@domain	+.google.com	refilter@domain	+.aistudio.google.com	Google	Заблок. сервисы	routing-overlap
@@ -1142,6 +1143,8 @@ category-ai@domain	alkalicore-pa.clients.google.com	google@domain	+.google.com	A
 category-ai@domain	alkalicore-pa.clients6.google.com	google@domain	+.google.com	AI	Google	routing-overlap
 category-ai@domain	alkalimakersuite-pa.clients.google.com	google@domain	+.google.com	AI	Google	routing-overlap
 category-ai@domain	alkalimakersuite-pa.clients6.google.com	google@domain	+.google.com	AI	Google	routing-overlap
+category-ai@domain	alkalimakersuiteapplets.pa.clients.google.com	google@domain	+.google.com	AI	Google	routing-overlap
+category-ai@domain	alkalimakersuiteapplets.pa.clients6.google.com	google@domain	+.google.com	AI	Google	routing-overlap
 adlist@domain	+.alkalimetricsink-pa.clients6.google.com	google@domain	+.google.com	REJECT	Google	review-adlist
 adlist@domain	+.all-tracker.appspot.com	google@domain	+.appspot.com	REJECT	Google	review-adlist
 adlist@domain	+.all4wap.ru	refilter@domain	+.all4wap.ru	REJECT	Заблок. сервисы	review-adlist
@@ -6973,7 +6976,7 @@ adlist@domain	+.gehealthcare.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	
 adlist@domain	+.geico.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.geico.d1.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.gekko.spiceworks.com	refilter@domain	+.spiceworks.com	REJECT	Заблок. сервисы	review-adlist
-category-ai@domain	+.geller-pa.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
+category-ai@domain	geller-pa.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
 adlist@domain	+.gemcreditline.co.nz.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.gemfinance.co.nz.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 category-ai@domain	+.gemini.google	refilter@domain	+.gemini.google	AI	Заблок. сервисы	routing-overlap
@@ -6998,7 +7001,7 @@ adlist@domain	+.generaliag.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	З�
 adlist@domain	+.generalmotorscorpora.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.generation-cover-8170.whdzq2qfs.workers.dev	cloudflare@domain	+.workers.dev	REJECT	CDN	review-adlist
 category-ai@domain	+.generativeai.google	google@domain	+.google	AI	Google	routing-overlap
-category-ai@domain	+.generativelanguage.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
+category-ai@domain	generativelanguage.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
 adlist@domain	+.genesis.malwarebytes.com	refilter@domain	+.malwarebytes.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.genfrso.web.app	google@domain	+.web.app	REJECT	Google	review-adlist
 adlist@domain	+.geniuskitchen.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
@@ -8396,7 +8399,7 @@ category-ai@domain	+.labs.google	refilter@domain	+.labs.google	AI	Заблок. 
 category-ai@domain	+.labs.google	google@domain	+.google	AI	Google	routing-overlap
 google@domain	+.google	refilter@domain	+.labs.google	Google	Заблок. сервисы	routing-overlap
 category-ai@domain	+.labs.google.com	google@domain	+.google.com	AI	Google	routing-overlap
-category-ai@domain	+.labstailwind.pa.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
+category-ai@domain	labstailwind.pa.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
 adlist@domain	+.lacaixa.d3.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.laclope-40e6a.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist
 adlist@domain	+.ladbrokes.be.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
@@ -10923,7 +10926,7 @@ adlist@domain	+.privilege.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJ
 adlist@domain	+.pro-lcsc-wm-sentry-387766503.eu-central-1.elb.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
 adlist@domain	+.proactiv.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.proactiv.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-category-ai@domain	+.proactivebackend-pa.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
+category-ai@domain	proactivebackend-pa.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
 adlist@domain	+.procore.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.procore.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.prod-alb-analytics-1462702590.us-east-1.elb.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
@@ -11385,7 +11388,7 @@ adlist@domain	+.robeco.com.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	З�
 adlist@domain	+.robeco.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.robeco.nl.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.roberthalfintl.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-category-ai@domain	+.robinfrontend-pa.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
+category-ai@domain	robinfrontend-pa.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
 roblox@domain	+.roblox-api.arkoselabs.com	refilter@domain	+.roblox-api.arkoselabs.com	Заблок. сервисы	Заблок. сервисы	same-group
 roblox@domain	+.roblox-api.arkoselabs.com	refilter@domain	+.arkoselabs.com	Заблок. сервисы	Заблок. сервисы	same-group
 roblox@domain	roblox-load-generator-configuration.s3.us-east-2.amazonaws.com	amazon@domain	+.amazonaws.com	Заблок. сервисы	CDN	routing-overlap

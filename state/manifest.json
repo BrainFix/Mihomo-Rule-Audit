@@ -35,8 +35,8 @@
     "url": "https://raw.githubusercontent.com/BrainFix/BrainFix-List/main/BrainFix.mrs"
   },
   "category-ai@domain": {
-    "entries": 250,
-    "sha256": "65dc315b4e4ff919d317efee81a81b37e37d78955be4d275e25502e32e3a1a98",
+    "entries": 253,
+    "sha256": "6662d741d057e97fc49cb660b886d591ecd240ab4cf681b156b9dde7aa4cfa6f",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs"
   },
   "cdn77@ipcidr": {
@@ -90,8 +90,8 @@
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs"
   },
   "google@domain": {
-    "entries": 942,
-    "sha256": "bbe551351d6cc3e134d461dc50293f636a32c843b3324d2da30745e1eda661a3",
+    "entries": 943,
+    "sha256": "eaa6b8200ff0517437674d15b4a85091ad468712ff468ebea8845a4a2b684180",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs"
   },
   "google@ipcidr": {
@@ -135,8 +135,8 @@
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/ovh@ipcidr.mrs"
   },
   "reddit@domain": {
-    "entries": 12,
-    "sha256": "3c7c686ade3088c4781d8bee262c61603618db5b2be4e3e63607b591db7b4ebc",
+    "entries": 13,
+    "sha256": "c0209d3e22ef0bdcf08937f7035a5e4514e5273ee419606d35e38b480eb7a568",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/reddit.mrs"
   },
   "refilter@domain": {

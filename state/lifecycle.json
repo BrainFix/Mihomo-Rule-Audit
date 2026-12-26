@@ -441,6 +441,26 @@
         "type": "DOMAIN-SUFFIX",
         "value": "xmlp.search.yahoo.com",
         "reason": "Решение владельца: Issue #7, запуск 50631023776 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "dcs-ups.g03.yahoodns.net",
+        "reason": "Решение владельца: Issue #8, запуск 51877019374 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "fam-geo-atsv2.prod.media.g03.yahoodns.net",
+        "reason": "Решение владельца: Issue #8, запуск 51877019374 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "geo-atsv2.media.g03.yahoodns.net",
+        "reason": "Решение владельца: Issue #8, запуск 51877019374 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "pbc.yahoo.com",
+        "reason": "Решение владельца: Issue #8, запуск 51877019374 (флажки)."
       }
     ],
     "archived": []

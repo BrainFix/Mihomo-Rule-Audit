@@ -28,11 +28,6 @@
       },
       {
         "type": "DOMAIN-SUFFIX",
-        "value": "geo.query.yahoo.com",
-        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
-      },
-      {
-        "type": "DOMAIN-SUFFIX",
         "value": "jill.fc.yahoo.com",
         "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
       },
@@ -43,18 +38,8 @@
       },
       {
         "type": "DOMAIN-SUFFIX",
-        "value": "readmo.yahoo.com",
-        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
-      },
-      {
-        "type": "DOMAIN-SUFFIX",
         "value": "us.js2.yimg.com",
         "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
-      },
-      {
-        "type": "DOMAIN-SUFFIX",
-        "value": "tivan.video.yahoo.com",
-        "reason": "Решение владельца: Issue #6, запуск 50536627748 (флажки)."
       },
       {
         "type": "DOMAIN-SUFFIX",
@@ -461,6 +446,21 @@
         "type": "DOMAIN-SUFFIX",
         "value": "geo.yahoo.com",
         "reason": "Решение владельца 26.12.2026: пересмотр разрешения Issue #5 (запуск 50536474635); рекламная синхронизация, блокировка Yahoo Mail ранее ошибочно связывалась с доменом (HaGeZi #269), оставить блокировку."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "geo.query.yahoo.com",
+        "reason": "Решение владельца 26.12.2026: пересмотр (аналитические запросы Yahoo Rapid; прежнее разрешение Issue #5); сохранить блокировку."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "readmo.yahoo.com",
+        "reason": "Решение владельца 26.12.2026: пересмотр (рекламная система Yahoo Ad Tech Recommends; прежнее разрешение Issue #5); сохранить блокировку."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "tivan.video.yahoo.com",
+        "reason": "Решение владельца 26.12.2026: пересмотр (сбор журналов, метрик и трассировок видеоплеера; прежнее разрешение Issue #6); сохранить блокировку."
       }
     ],
     "archived": []

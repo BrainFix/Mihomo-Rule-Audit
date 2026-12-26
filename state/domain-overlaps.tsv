@@ -7370,7 +7370,7 @@ adlist@domain	+.genworthdirect.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.ne
 adlist@domain	+.geo-analytics-premierleague-com-390253152.eu-west-2.elb.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
 adlist@domain	+.geo-atsv2.media.g03.yahoodns.net	brainfix@domain	+.yahoodns.net	REJECT	BrainFix	review-adlist
 adlist@domain	+.geo.adobe.com	refilter@domain	+.adobe.com	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.geo.query.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	approved-exception
+adlist@domain	+.geo.query.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	review-adlist
 adlist@domain	+.geo.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	review-adlist
 adlist@domain	+.geo2.adobe.com	refilter@domain	+.adobe.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.geoapi123.appspot.com	google@domain	+.appspot.com	REJECT	Google	review-adlist
@@ -11579,7 +11579,7 @@ adlist@domain	+.rdudeboygay.firebaseapp.com	google@domain	+.firebaseapp.com	REJE
 adlist@domain	+.rdudeboygay.web.app	google@domain	+.web.app	REJECT	Google	review-adlist
 adlist@domain	+.reachableads-av.s3.ap-southeast-1.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
 adlist@domain	+.reactivate-device.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist
-adlist@domain	+.readmo.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	approved-exception
+adlist@domain	+.readmo.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	review-adlist
 adlist@domain	+.reagroup.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.realcanadiansuperstore.ca.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.realcommercial.com.au.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
@@ -14802,7 +14802,7 @@ adlist@domain	+.tirerack.d1.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	З
 adlist@domain	+.tirerack.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.titan.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.titancompanylimited.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-adlist@domain	+.tivan.video.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	approved-exception
+adlist@domain	+.tivan.video.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	review-adlist
 adlist@domain	+.tiwofiana1.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist
 adlist@domain	+.tiwofiana12.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist
 adlist@domain	+.tiwofiana12.web.app	google@domain	+.web.app	REJECT	Google	review-adlist

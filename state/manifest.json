@@ -5,8 +5,8 @@
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/asn/AS22697.mrs"
   },
   "adlist@domain": {
-    "entries": 240940,
-    "sha256": "9c7643c4a860fc787215c156dc7f39b1f6533d35048635fb45c744584689d960",
+    "entries": 241069,
+    "sha256": "44a3e5db1ca5209290ae3be76c4cdcc473c3a5fbda5b9340695378250ccdb774",
     "url": "https://github.com/zxc-rv/ad-filter/releases/latest/download/adlist.mrs"
   },
   "akamai@domain": {

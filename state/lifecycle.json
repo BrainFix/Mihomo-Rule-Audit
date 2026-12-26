@@ -33,11 +33,6 @@
       },
       {
         "type": "DOMAIN-SUFFIX",
-        "value": "geo.yahoo.com",
-        "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
-      },
-      {
-        "type": "DOMAIN-SUFFIX",
         "value": "jill.fc.yahoo.com",
         "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
       },
@@ -461,6 +456,11 @@
         "type": "DOMAIN-SUFFIX",
         "value": "pbc.yahoo.com",
         "reason": "Решение владельца: Issue #8, запуск 51877019374 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "geo.yahoo.com",
+        "reason": "Решение владельца 26.12.2026: пересмотр разрешения Issue #5 (запуск 50536474635); рекламная синхронизация, блокировка Yahoo Mail ранее ошибочно связывалась с доменом (HaGeZi #269), оставить блокировку."
       }
     ],
     "archived": []

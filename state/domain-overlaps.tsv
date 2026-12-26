@@ -7371,7 +7371,7 @@ adlist@domain	+.geo-analytics-premierleague-com-390253152.eu-west-2.elb.amazonaw
 adlist@domain	+.geo-atsv2.media.g03.yahoodns.net	brainfix@domain	+.yahoodns.net	REJECT	BrainFix	review-adlist
 adlist@domain	+.geo.adobe.com	refilter@domain	+.adobe.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.geo.query.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	approved-exception
-adlist@domain	+.geo.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	approved-exception
+adlist@domain	+.geo.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	review-adlist
 adlist@domain	+.geo2.adobe.com	refilter@domain	+.adobe.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.geoapi123.appspot.com	google@domain	+.appspot.com	REJECT	Google	review-adlist
 adlist@domain	+.geonedgia-parquet-files.s3.us-west-1.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist

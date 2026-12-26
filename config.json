@@ -424,11 +424,6 @@
     },
     {
       "type": "DOMAIN-SUFFIX",
-      "value": "geo.yahoo.com",
-      "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
-    },
-    {
-      "type": "DOMAIN-SUFFIX",
       "value": "jill.fc.yahoo.com",
       "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
     },

@@ -35,8 +35,8 @@
     "url": "https://raw.githubusercontent.com/BrainFix/BrainFix-List/main/BrainFix.mrs"
   },
   "category-ai@domain": {
-    "entries": 253,
-    "sha256": "6662d741d057e97fc49cb660b886d591ecd240ab4cf681b156b9dde7aa4cfa6f",
+    "entries": 255,
+    "sha256": "8481ead219c7f5a605f7f6d108c0bd8d5bb09861c534e574f4ad8e65099d642b",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs"
   },
   "cdn77@ipcidr": {
@@ -85,13 +85,13 @@
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/gcore@ipcidr.mrs"
   },
   "github@domain": {
-    "entries": 64,
-    "sha256": "a0e1ab9018ff089483694748dba30d37a54954c855fe330d7e0965b77cb4a546",
+    "entries": 44,
+    "sha256": "f58f50b345877f5c877067aa5e538f564fe720104ee4383caf016e04f348cce4",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs"
   },
   "google@domain": {
-    "entries": 943,
-    "sha256": "eaa6b8200ff0517437674d15b4a85091ad468712ff468ebea8845a4a2b684180",
+    "entries": 957,
+    "sha256": "7b4aeb6a2fc020512eb7b34bd626dc231c4e9136c03d3e933ebb013299613044",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs"
   },
   "google@ipcidr": {
@@ -170,8 +170,8 @@
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam.mrs"
   },
   "telegram@domain": {
-    "entries": 21,
-    "sha256": "ffa4d1d3e8649965e529c1c570d8add75a0d6f70aa8503ece8add841ce48c0e7",
+    "entries": 22,
+    "sha256": "194293424fccfc1a7db4498e769a61ace256a8bf328b02bdd3ac6b30b643659c",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs"
   },
   "telegram@ipcidr": {
@@ -190,8 +190,8 @@
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitch.mrs"
   },
   "twitter@domain": {
-    "entries": 24,
-    "sha256": "b287eac1d2a97da62e17cffddf55e0296665a289a41fba774fdba7397e6ea3f7",
+    "entries": 25,
+    "sha256": "2218c26ec6501ca4002ce70ba2137d87f8bd308b92da3b3bf85150cfbb2765e7",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/twitter.mrs"
   },
   "vodafone@ipcidr": {
@@ -205,8 +205,8 @@
     "url": "https://github.com/zxc-rv/zkeenip-rulesets/releases/latest/download/vultr@ipcidr.mrs"
   },
   "youtube@domain": {
-    "entries": 179,
-    "sha256": "f26438652435269e553a000aea4470288f75b2364169d652c4cdaa8019c436d6",
+    "entries": 194,
+    "sha256": "a588267411d165dcea235fe52050324928e8e568c6d466785a3f549099f5114f",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.mrs"
   }
 }

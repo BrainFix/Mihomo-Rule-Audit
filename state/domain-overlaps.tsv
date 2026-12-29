@@ -8482,6 +8482,7 @@ adlist@domain	+.jioadsweb.akamaized.net	akamai@domain	+.akamaized.net	REJECT	CDN
 adlist@domain	+.jjill.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.jklhj-3f968.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist
 adlist@domain	+.jly24aw29n5m-a.akamaihd.net	akamai@domain	+.akamaihd.net	REJECT	CDN	review-adlist
+youtube@domain	jnn-pa.googleapis.com	google@domain	+.googleapis.com	YouTube	Google	routing-overlap
 adlist@domain	+.jnt.welt.de	refilter@domain	+.welt.de	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.jobs.ie.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.jobsdb.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
@@ -10591,6 +10592,8 @@ adlist@domain	+.o2extravyhody.cz.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJE
 adlist@domain	+.o2extravyhody.cz.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.o2tv.cz.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.o2vyhody.cz.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
+adlist@domain	+.sentry.io	twitter@domain	o30969.ingest.us.sentry.io	REJECT	Twitter	review-adlist
+twitter@domain	o30969.ingest.us.sentry.io	refilter@domain	+.sentry.io	Twitter	Заблок. сервисы	routing-overlap
 adlist@domain	+.sentry.io	category-ai@domain	o33249.ingest.sentry.io	REJECT	AI	review-adlist
 category-ai@domain	o33249.ingest.sentry.io	refilter@domain	+.sentry.io	AI	Заблок. сервисы	routing-overlap
 adlist@domain	+.sentry.io	category-ai@domain	o33249.ingest.us.sentry.io	REJECT	AI	review-adlist
@@ -14162,6 +14165,8 @@ adlist@domain	+.stgeorge.com.au.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	R
 adlist@domain	+.sti-vmi-7e921.firebaseapp.com	google@domain	+.firebaseapp.com	REJECT	Google	review-adlist
 adlist@domain	+.stickyadstv.com.edgekey.net	akamai@domain	+.edgekey.net	REJECT	CDN	review-adlist
 adlist@domain	+.stioltohcp.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
+category-ai@domain	+.stitch.google.com	google@domain	+.google.com	AI	Google	routing-overlap
+category-ai@domain	stitch.googleapis.com	google@domain	+.googleapis.com	AI	Google	routing-overlap
 category-ai@domain	+.stitch.withgoogle.com	google@domain	+.withgoogle.com	AI	Google	routing-overlap
 adlist@domain	+.stjjp.msn.com	refilter@domain	+.msn.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.stjude.tt.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
@@ -16022,8 +16027,8 @@ adlist@domain	+.wholesalepartysupplies.com.ssl.sc.omtrdc.net	refilter@domain	+.o
 google@domain	+.blogspot.com	refilter@domain	+.whotor.blogspot.com	Google	Заблок. сервисы	routing-overlap
 adlist@domain	+.wib-prd-elb-analytics-632268187.eu-west-1.elb.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
 adlist@domain	+.wibe.com.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
-youtube@domain	+.wide-youtube.l.google.com	refilter@domain	+.wide-youtube.l.google.com	YouTube	Заблок. сервисы	routing-overlap
-youtube@domain	+.wide-youtube.l.google.com	google@domain	+.google.com	YouTube	Google	routing-overlap
+youtube@domain	wide-youtube.l.google.com	refilter@domain	+.wide-youtube.l.google.com	YouTube	Заблок. сервисы	routing-overlap
+youtube@domain	wide-youtube.l.google.com	google@domain	+.google.com	YouTube	Google	routing-overlap
 google@domain	+.google.com	refilter@domain	+.wide-youtube.l.google.com	Google	Заблок. сервисы	routing-overlap
 adlist@domain	+.wideroe.no.ssl.sc.omtrdc.net	refilter@domain	+.omtrdc.net	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.widget.faphouse.com	refilter@domain	+.faphouse.com	REJECT	Заблок. сервисы	review-adlist
@@ -16344,8 +16349,8 @@ youtube@domain	+.youtube-3rd-party.com	google@domain	+.youtube-3rd-party.com	You
 youtube@domain	+.youtube-nocookie.com	google@domain	+.youtube-nocookie.com	YouTube	Google	routing-overlap
 youtube@domain	+.youtube-nocookie.com	refilter@domain	+.youtube-nocookie.com	YouTube	Заблок. сервисы	routing-overlap
 google@domain	+.youtube-nocookie.com	refilter@domain	+.youtube-nocookie.com	Google	Заблок. сервисы	routing-overlap
-youtube@domain	+.youtube-ui.l.google.com	refilter@domain	+.youtube-ui.l.google.com	YouTube	Заблок. сервисы	routing-overlap
-youtube@domain	+.youtube-ui.l.google.com	google@domain	+.google.com	YouTube	Google	routing-overlap
+youtube@domain	youtube-ui.l.google.com	refilter@domain	+.youtube-ui.l.google.com	YouTube	Заблок. сервисы	routing-overlap
+youtube@domain	youtube-ui.l.google.com	google@domain	+.google.com	YouTube	Google	routing-overlap
 google@domain	+.google.com	refilter@domain	+.youtube-ui.l.google.com	Google	Заблок. сервисы	routing-overlap
 youtube@domain	+.youtube.ae	google@domain	+.youtube.ae	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.al	google@domain	+.youtube.al	YouTube	Google	routing-overlap
@@ -16370,11 +16375,16 @@ youtube@domain	+.youtube.co.hu	google@domain	+.youtube.co.hu	YouTube	Google	rout
 youtube@domain	+.youtube.co.id	google@domain	+.youtube.co.id	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.co.il	google@domain	+.youtube.co.il	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.co.in	google@domain	+.youtube.co.in	YouTube	Google	routing-overlap
+youtube@domain	+.youtube.co.it	google@domain	+.youtube.co.it	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.co.jp	google@domain	+.youtube.co.jp	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.co.ke	google@domain	+.youtube.co.ke	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.co.kr	google@domain	+.youtube.co.kr	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.co.ma	google@domain	+.youtube.co.ma	YouTube	Google	routing-overlap
+youtube@domain	+.youtube.co.me	google@domain	+.youtube.co.me	YouTube	Google	routing-overlap
+youtube@domain	+.youtube.co.ni	google@domain	+.youtube.co.ni	YouTube	Google	routing-overlap
+youtube@domain	+.youtube.co.nl	google@domain	+.youtube.co.nl	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.co.nz	google@domain	+.youtube.co.nz	YouTube	Google	routing-overlap
+youtube@domain	+.youtube.co.rs	google@domain	+.youtube.co.rs	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.co.th	google@domain	+.youtube.co.th	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.co.tz	google@domain	+.youtube.co.tz	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.co.ug	google@domain	+.youtube.co.ug	YouTube	Google	routing-overlap
@@ -16394,6 +16404,9 @@ youtube@domain	+.youtube.com.bo	google@domain	+.youtube.com.bo	YouTube	Google	ro
 youtube@domain	+.youtube.com.br	google@domain	+.youtube.com.br	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.com.by	google@domain	+.youtube.com.by	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.com.co	google@domain	+.youtube.com.co	YouTube	Google	routing-overlap
+youtube@domain	+.youtube.com.cy	google@domain	+.youtube.com.cy	YouTube	Google	routing-overlap
+youtube@domain	+.youtube.com.cy	refilter@domain	+.com.cy	YouTube	Заблок. сервисы	routing-overlap
+google@domain	+.youtube.com.cy	refilter@domain	+.com.cy	Google	Заблок. сервисы	routing-overlap
 youtube@domain	+.youtube.com.do	google@domain	+.youtube.com.do	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.com.ec	google@domain	+.youtube.com.ec	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.com.ee	google@domain	+.youtube.com.ee	YouTube	Google	routing-overlap
@@ -16407,6 +16420,7 @@ youtube@domain	+.youtube.com.hn	google@domain	+.youtube.com.hn	YouTube	Google	ro
 youtube@domain	+.youtube.com.hr	google@domain	+.youtube.com.hr	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.com.jm	google@domain	+.youtube.com.jm	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.com.jo	google@domain	+.youtube.com.jo	YouTube	Google	routing-overlap
+youtube@domain	+.youtube.com.kh	google@domain	+.youtube.com.kh	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.com.kw	google@domain	+.youtube.com.kw	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.com.lb	google@domain	+.youtube.com.lb	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.com.lv	google@domain	+.youtube.com.lv	YouTube	Google	routing-overlap
@@ -16439,19 +16453,22 @@ youtube@domain	+.youtube.cr	google@domain	+.youtube.cr	YouTube	Google	routing-ov
 youtube@domain	+.youtube.cz	google@domain	+.youtube.cz	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.de	google@domain	+.youtube.de	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.dk	google@domain	+.youtube.dk	YouTube	Google	routing-overlap
+youtube@domain	+.youtube.ec	google@domain	+.youtube.ec	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.ee	google@domain	+.youtube.ee	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.es	google@domain	+.youtube.es	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.fi	google@domain	+.youtube.fi	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.fr	google@domain	+.youtube.fr	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.ge	google@domain	+.youtube.ge	YouTube	Google	routing-overlap
-youtube@domain	+.youtube.googleapis.com	refilter@domain	+.youtube.googleapis.com	YouTube	Заблок. сервисы	routing-overlap
-youtube@domain	+.youtube.googleapis.com	google@domain	+.googleapis.com	YouTube	Google	routing-overlap
+youtube@domain	youtube.googleapis.com	refilter@domain	+.youtube.googleapis.com	YouTube	Заблок. сервисы	routing-overlap
+youtube@domain	youtube.googleapis.com	google@domain	+.googleapis.com	YouTube	Google	routing-overlap
 google@domain	+.googleapis.com	refilter@domain	+.youtube.googleapis.com	Google	Заблок. сервисы	routing-overlap
 youtube@domain	+.youtube.gr	google@domain	+.youtube.gr	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.gt	google@domain	+.youtube.gt	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.hk	google@domain	+.youtube.hk	YouTube	Google	routing-overlap
+youtube@domain	+.youtube.hn	google@domain	+.youtube.hn	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.hr	google@domain	+.youtube.hr	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.hu	google@domain	+.youtube.hu	YouTube	Google	routing-overlap
+youtube@domain	+.youtube.id	google@domain	+.youtube.id	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.ie	google@domain	+.youtube.ie	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.in	google@domain	+.youtube.in	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.iq	google@domain	+.youtube.iq	YouTube	Google	routing-overlap
@@ -16462,6 +16479,7 @@ youtube@domain	+.youtube.jp	google@domain	+.youtube.jp	YouTube	Google	routing-ov
 youtube@domain	+.youtube.kr	google@domain	+.youtube.kr	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.kz	google@domain	+.youtube.kz	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.la	google@domain	+.youtube.la	YouTube	Google	routing-overlap
+youtube@domain	+.youtube.li	google@domain	+.youtube.li	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.lk	google@domain	+.youtube.lk	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.lt	google@domain	+.youtube.lt	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.lu	google@domain	+.youtube.lu	YouTube	Google	routing-overlap
@@ -16503,9 +16521,10 @@ youtube@domain	+.youtube.ua	google@domain	+.youtube.ua	YouTube	Google	routing-ov
 youtube@domain	+.youtube.ug	google@domain	+.youtube.ug	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.uy	google@domain	+.youtube.uy	YouTube	Google	routing-overlap
 youtube@domain	+.youtube.vn	google@domain	+.youtube.vn	YouTube	Google	routing-overlap
+youtube@domain	+.youtubebrandcast.com	google@domain	+.youtubebrandcast.com	YouTube	Google	routing-overlap
 youtube@domain	+.youtubeeducation.com	google@domain	+.youtubeeducation.com	YouTube	Google	routing-overlap
-youtube@domain	+.youtubeembeddedplayer.googleapis.com	refilter@domain	+.youtubeembeddedplayer.googleapis.com	YouTube	Заблок. сервисы	routing-overlap
-youtube@domain	+.youtubeembeddedplayer.googleapis.com	google@domain	+.googleapis.com	YouTube	Google	routing-overlap
+youtube@domain	youtubeembeddedplayer.googleapis.com	refilter@domain	+.youtubeembeddedplayer.googleapis.com	YouTube	Заблок. сервисы	routing-overlap
+youtube@domain	youtubeembeddedplayer.googleapis.com	google@domain	+.googleapis.com	YouTube	Google	routing-overlap
 google@domain	+.googleapis.com	refilter@domain	+.youtubeembeddedplayer.googleapis.com	Google	Заблок. сервисы	routing-overlap
 youtube@domain	+.youtubefanfest.com	google@domain	+.youtubefanfest.com	YouTube	Google	routing-overlap
 youtube@domain	+.youtubegaming.com	google@domain	+.youtubegaming.com	YouTube	Google	routing-overlap
@@ -16515,13 +16534,15 @@ youtube@domain	+.youtubego.com	google@domain	+.youtubego.com	YouTube	Google	rout
 youtube@domain	+.youtubego.com.br	google@domain	+.youtubego.com.br	YouTube	Google	routing-overlap
 youtube@domain	+.youtubego.id	google@domain	+.youtubego.id	YouTube	Google	routing-overlap
 youtube@domain	+.youtubego.in	google@domain	+.youtubego.in	YouTube	Google	routing-overlap
-youtube@domain	+.youtubei.googleapis.com	refilter@domain	+.youtubei.googleapis.com	YouTube	Заблок. сервисы	routing-overlap
-youtube@domain	+.youtubei.googleapis.com	google@domain	+.googleapis.com	YouTube	Google	routing-overlap
+youtube@domain	youtubei.googleapis.com	refilter@domain	+.youtubei.googleapis.com	YouTube	Заблок. сервисы	routing-overlap
+youtube@domain	youtubei.googleapis.com	google@domain	+.googleapis.com	YouTube	Google	routing-overlap
 google@domain	+.googleapis.com	refilter@domain	+.youtubei.googleapis.com	Google	Заблок. сервисы	routing-overlap
 youtube@domain	+.youtubekids.com	google@domain	+.youtubekids.com	YouTube	Google	routing-overlap
 youtube@domain	+.youtubekids.com	refilter@domain	+.youtubekids.com	YouTube	Заблок. сервисы	routing-overlap
 google@domain	+.youtubekids.com	refilter@domain	+.youtubekids.com	Google	Заблок. сервисы	routing-overlap
 youtube@domain	+.youtubemobilesupport.com	google@domain	+.youtubemobilesupport.com	YouTube	Google	routing-overlap
+youtube@domain	+.youtubemusic.com	google@domain	+.youtubemusic.com	YouTube	Google	routing-overlap
+youtube@domain	+.youtubetv.com	google@domain	+.youtubetv.com	YouTube	Google	routing-overlap
 adlist@domain	+.ysdk.qq.com	refilter@domain	+.qq.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.ysm.yahoo.com	brainfix@domain	+.yahoo.com	REJECT	BrainFix	review-adlist
 google@domain	+.google.com	refilter@domain	+.yt-video-upload.l.google.com	Google	Заблок. сервисы	routing-overlap

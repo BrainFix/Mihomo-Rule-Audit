@@ -776,10 +776,14 @@ adlist@domain	+.ads-adfinix-staging.sgp1.cdn.digitaloceanspaces.com	digitalocean
 adlist@domain	+.ads-alb-seoul-newid-384848694.ap-northeast-2.elb.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
 adlist@domain	+.ads-api-new-2052271615.ap-northeast-1.elb.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
 adlist@domain	+.ads-api.reddit.com	reddit@domain	+.reddit.com	REJECT	Reddit	review-adlist
+adlist@domain	+.ads-api.tiktok.com	tiktok@domain	+.ads-api.tiktok.com	REJECT	TikTok	review-adlist
 adlist@domain	+.ads-api.tiktok.com	tiktok@domain	+.tiktok.com	REJECT	TikTok	review-adlist
 adlist@domain	+.ads-api.tiktok.com	refilter@domain	+.tiktok.com	REJECT	Заблок. сервисы	review-adlist
+tiktok@domain	+.ads-api.tiktok.com	refilter@domain	+.tiktok.com	TikTok	Заблок. сервисы	routing-overlap
+adlist@domain	+.ads-api.twitter.com	twitter@domain	ads-api.twitter.com	REJECT	Twitter	review-adlist
 adlist@domain	+.ads-api.twitter.com	twitter@domain	+.twitter.com	REJECT	Twitter	review-adlist
 adlist@domain	+.ads-api.twitter.com	refilter@domain	+.twitter.com	REJECT	Заблок. сервисы	review-adlist
+twitter@domain	ads-api.twitter.com	refilter@domain	+.twitter.com	Twitter	Заблок. сервисы	routing-overlap
 adlist@domain	+.ads-api.x.com	twitter@domain	+.x.com	REJECT	Twitter	review-adlist
 adlist@domain	+.ads-api.x.com	refilter@domain	+.x.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.ads-banner.s3.ap-south-1.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
@@ -829,8 +833,10 @@ adlist@domain	+.ads-service.tiktok.com	refilter@domain	+.tiktok.com	REJECT	За�
 adlist@domain	+.ads-setu-proxy-eu.amazon.com	amazon@domain	+.amazon.com	REJECT	CDN	review-adlist
 adlist@domain	+.ads-setu-proxy-fe.amazon.com	amazon@domain	+.amazon.com	REJECT	CDN	review-adlist
 adlist@domain	+.ads-setu-proxy.amazon.com	amazon@domain	+.amazon.com	REJECT	CDN	review-adlist
+adlist@domain	+.ads-sg.tiktok.com	tiktok@domain	+.ads-sg.tiktok.com	REJECT	TikTok	review-adlist
 adlist@domain	+.ads-sg.tiktok.com	tiktok@domain	+.tiktok.com	REJECT	TikTok	review-adlist
 adlist@domain	+.ads-sg.tiktok.com	refilter@domain	+.tiktok.com	REJECT	Заблок. сервисы	review-adlist
+tiktok@domain	+.ads-sg.tiktok.com	refilter@domain	+.tiktok.com	TikTok	Заблок. сервисы	routing-overlap
 adlist@domain	+.ads-ttp2.tiktokw.eu	tiktok@domain	+.tiktokw.eu	REJECT	TikTok	review-adlist
 adlist@domain	+.ads-ttp2.tiktokw.eu	refilter@domain	+.tiktokw.eu	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.ads-ttp2.tiktokw.us	tiktok@domain	+.tiktokw.us	REJECT	TikTok	review-adlist
@@ -950,8 +956,10 @@ adlist@domain	+.ads.telegram.org	refilter@domain	+.telegram.org	REJECT	Забл�
 adlist@domain	+.ads.thatsitcomshow.com	refilter@domain	+.thatsitcomshow.com	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.ads.themoneytizer.com.cdn.cloudflare.net	cloudflare@domain	+.cloudflare.net	REJECT	CDN	review-adlist
 adlist@domain	+.ads.thepovgod.com	refilter@domain	+.thepovgod.com	REJECT	Заблок. сервисы	review-adlist
+adlist@domain	+.ads.tiktok.com	tiktok@domain	+.ads.tiktok.com	REJECT	TikTok	review-adlist
 adlist@domain	+.ads.tiktok.com	tiktok@domain	+.tiktok.com	REJECT	TikTok	review-adlist
 adlist@domain	+.ads.tiktok.com	refilter@domain	+.tiktok.com	REJECT	Заблок. сервисы	review-adlist
+tiktok@domain	+.ads.tiktok.com	refilter@domain	+.tiktok.com	TikTok	Заблок. сервисы	routing-overlap
 adlist@domain	+.ads.tiktokw.us	tiktok@domain	+.tiktokw.us	REJECT	TikTok	review-adlist
 adlist@domain	+.ads.tiktokw.us	refilter@domain	+.tiktokw.us	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.ads.tvmnews.mt	refilter@domain	+.tvmnews.mt	REJECT	Заблок. сервисы	review-adlist
@@ -1742,8 +1750,10 @@ adlist@domain	+.analytics-sdk-production.c3.yle.fi	refilter@domain	+.yle.fi	REJE
 adlist@domain	+.analytics-sdk.yle.fi	refilter@domain	+.yle.fi	REJECT	Заблок. сервисы	review-adlist
 adlist@domain	+.analytics-service-prod-698719594.us-east-1.elb.amazonaws.com	amazon@domain	+.amazonaws.com	REJECT	CDN	review-adlist
 adlist@domain	+.analytics-service.stg.services.atlassian.com	refilter@domain	+.atlassian.com	REJECT	Заблок. сервисы	review-adlist
+adlist@domain	+.analytics-sg.tiktok.com	tiktok@domain	+.analytics-sg.tiktok.com	REJECT	TikTok	review-adlist
 adlist@domain	+.analytics-sg.tiktok.com	tiktok@domain	+.tiktok.com	REJECT	TikTok	review-adlist
 adlist@domain	+.analytics-sg.tiktok.com	refilter@domain	+.tiktok.com	REJECT	Заблок. сервисы	review-adlist
+tiktok@domain	+.analytics-sg.tiktok.com	refilter@domain	+.tiktok.com	TikTok	Заблок. сервисы	routing-overlap
 adlist@domain	+.analytics-sg.tiktok.com.edgekey.net	akamai@domain	+.edgekey.net	REJECT	CDN	review-adlist
 adlist@domain	+.analytics-test.tiktok.com	tiktok@domain	+.tiktok.com	REJECT	TikTok	review-adlist
 adlist@domain	+.analytics-test.tiktok.com	refilter@domain	+.tiktok.com	REJECT	Заблок. сервисы	review-adlist
@@ -7524,6 +7534,7 @@ adlist@domain	+.google-server-side-tag-manager-5s5tlofmdq-ew.a.run.app	google@do
 adlist@domain	+.google-server-side-tag-manager-ben-5s5tlofmdq-ew.a.run.app	google@domain	+.run.app	REJECT	Google	review-adlist
 adlist@domain	+.google-server-side-tag-manager-simpel-5s5tlofmdq-ew.a.run.app	google@domain	+.run.app	REJECT	Google	review-adlist
 adlist@domain	+.google-tag-manager-server-side-us-sjkrm6kcia-uc.a.run.app	google@domain	+.run.app	REJECT	Google	review-adlist
+category-ai@domain	+.google.ai	google@domain	+.google.ai	AI	Google	routing-overlap
 google@domain	+.google.com.cy	refilter@domain	+.com.cy	Google	Заблок. сервисы	routing-overlap
 adlist@domain	+.googleadapis.com	google@domain	+.googleadapis.com	REJECT	Google	review-adlist
 adlist@domain	+.googleads-cn.com	google@domain	+.googleads-cn.com	REJECT	Google	review-adlist

@@ -35,8 +35,8 @@
     "url": "https://raw.githubusercontent.com/BrainFix/BrainFix-List/main/BrainFix.mrs"
   },
   "category-ai@domain": {
-    "entries": 256,
-    "sha256": "5cf6395c7ee65901ed42ad5d99107a0ff6f1a2808808bd0c64104d8f7ceba1de",
+    "entries": 257,
+    "sha256": "0d09be9d0a71a2a1186a5c30c98c05c7b255515ec0b1e9fb01ffd0b2a7416c9d",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs"
   },
   "cdn77@ipcidr": {
@@ -90,8 +90,8 @@
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs"
   },
   "google@domain": {
-    "entries": 958,
-    "sha256": "1cde600f77a6be27296bc41f57e0684233a38ddb0ff5a0561d71bc85a4d4f0c1",
+    "entries": 960,
+    "sha256": "5d1ad363fb69f8511e0699015414476ff71ae0e3a09e4ed2e6f434a591366ab3",
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.mrs"
   },
   "google@ipcidr": {

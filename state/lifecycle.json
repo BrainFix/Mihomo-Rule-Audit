@@ -40,6 +40,11 @@
         "type": "DOMAIN-SUFFIX",
         "value": "us.js2.yimg.com",
         "reason": "Решение владельца: Issue #5, запуск 50536474635 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "datacollector.payments.yahoo.com",
+        "reason": "Решение владельца: Issue #7, запуск 50631023776 (флажки)."
       }
     ],
     "archived": [
@@ -47,11 +52,6 @@
         "type": "DOMAIN-SUFFIX",
         "value": "notifications.googleapis.com",
         "reason": "Решение владельца: Issue #4, запуск 47087423427 (флажки)."
-      },
-      {
-        "type": "DOMAIN-SUFFIX",
-        "value": "datacollector.payments.yahoo.com",
-        "reason": "Решение владельца: Issue #7, запуск 50631023776 (флажки)."
       }
     ]
   },
@@ -424,6 +424,21 @@
       },
       {
         "type": "DOMAIN-SUFFIX",
+        "value": "dcs-ups.g03.yahoodns.net",
+        "reason": "Решение владельца: Issue #8, запуск 51877019374 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "fam-geo-atsv2.prod.media.g03.yahoodns.net",
+        "reason": "Решение владельца: Issue #8, запуск 51877019374 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
+        "value": "geo-atsv2.media.g03.yahoodns.net",
+        "reason": "Решение владельца: Issue #8, запуск 51877019374 (флажки)."
+      },
+      {
+        "type": "DOMAIN-SUFFIX",
         "value": "pbc.yahoo.com",
         "reason": "Решение владельца: Issue #8, запуск 51877019374 (флажки)."
       },
@@ -448,23 +463,7 @@
         "reason": "Решение владельца 26.12.2026: пересмотр (сбор журналов, метрик и трассировок видеоплеера; прежнее разрешение Issue #6); сохранить блокировку."
       }
     ],
-    "archived": [
-      {
-        "type": "DOMAIN-SUFFIX",
-        "value": "dcs-ups.g03.yahoodns.net",
-        "reason": "Решение владельца: Issue #8, запуск 51877019374 (флажки)."
-      },
-      {
-        "type": "DOMAIN-SUFFIX",
-        "value": "fam-geo-atsv2.prod.media.g03.yahoodns.net",
-        "reason": "Решение владельца: Issue #8, запуск 51877019374 (флажки)."
-      },
-      {
-        "type": "DOMAIN-SUFFIX",
-        "value": "geo-atsv2.media.g03.yahoodns.net",
-        "reason": "Решение владельца: Issue #8, запуск 51877019374 (флажки)."
-      }
-    ]
+    "archived": []
   },
   "technical_fallback": false
 }

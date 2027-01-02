@@ -140,8 +140,8 @@
     "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/reddit.mrs"
   },
   "refilter@domain": {
-    "entries": 81460,
-    "sha256": "552f9b8c87fe68cd59743ab5cf0b18c24507c65e481e71972df6a50de8fd8211",
+    "entries": 81393,
+    "sha256": "6b3ada1aaa1b5eac2fe838ac5d79b67461da06bc84f18b96876f6f9a5939bfab",
     "url": "https://github.com/legiz-ru/mihomo-rule-sets/raw/main/re-filter/domain-rule.mrs"
   },
   "roblox@domain": {
